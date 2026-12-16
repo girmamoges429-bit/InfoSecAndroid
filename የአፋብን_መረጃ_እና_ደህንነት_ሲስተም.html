@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="am" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>የአፋብን መረጃ እና ደህንነት | AFABN Intelligence & Security</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Ethiopic & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Ethiopic"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            tactical: {
+              950: '#0B1120', // Deep Midnight Slate (Primary Background)
+              900: '#131C31', // Warm Charcoal Navy (Elevated Cards)
+              850: '#1B263B', // Soft Slate (Panels & Inputs)
+              800: '#23314C', // Subtle Hover / Active Surface
+              700: '#2A3954', // Crisp Border Accent
+              gold: '#F59E0B',
+              emerald: '#10B981',
+              crimson: '#EF4444'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+      background-color: #0B1120;
+      color: #F8FAFC;
+      line-height: 1.65;
+    }
+    /* Ensure all select dropdowns and options have explicit dark backgrounds and crisp bright text */
+    select, option, optgroup {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    input, textarea, select {
+      pointer-events: auto !important;
+      user-select: text !important;
+    }
+    /* Custom scrollbar for harmonious slate look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A3954;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3E547A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0B1120] text-[#F1F5F9] antialiased selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- DUAL-LAYER SECURITY GATE (ባለ ሁለት እርከን ጥብቅ የደህንነት መግቢያ) -->
+  <!-- ===================================================================== -->
+  <div id="security-gate-overlay" class="fixed inset-0 z-50 bg-[#0B1120] overflow-y-auto flex flex-col justify-between">
+    <!-- Top Classified Strip -->
+    <div class="bg-gradient-to-r from-[#1E1B2E] via-[#2A1927] to-[#1E1B2E] border-b border-rose-500/30 text-rose-200 text-xs py-2 px-4 text-center font-semibold tracking-wide flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+      <span>ጥብቅ ሚስጥር — ባለ ሁለት እርከን የደህንነት መግቢያ እገዳ (DUAL-LAYER SECURITY GATE)</span>
+    </div>
+
+    <!-- Center Login Card -->
+    <div class="flex-1 flex items-center justify-center p-4 sm:p-6">
+      <div class="max-w-lg w-full bg-[#131C31] border border-[#2A3954] rounded-3xl shadow-2xl overflow-hidden relative z-10">
+        
+        <!-- Gate Header with AFABN Logo -->
+        <div class="bg-gradient-to-b from-[#0E1628] to-[#131C31] px-6 pt-6 pb-5 border-b border-[#2A3954] text-center">
+          <div id="gate-logo-preview" class="w-20 h-20 mx-auto rounded-2xl bg-[#0B1120] border-2 border-amber-400/70 flex items-center justify-center overflow-hidden shadow-lg shadow-amber-500/10 mb-3">
+            <!-- Cloned from main logo -->
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-amber-400">የአፋብን መረጃ እና ደህንነት</h1>
+          <p class="text-xs sm:text-sm text-[#CBD5E1] mt-1">እያንዳንዱ እዝ፣ ኮር፣ ክፍለ ጦር እና ሻለቃ በራሱ ልዩ ቁልፍ ብቻ ይገባል</p>
+
+          <!-- 2-Step Progress Indicator -->
+          <div class="mt-4 flex items-center justify-center gap-2 text-xs font-bold">
+            <div id="step-pill-1" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 shadow">
+              <span>1</span>
+              <span>የክፍሉ መታወቂያ እና ፓስወርድ</span>
+            </div>
+            <div class="w-6 h-0.5 bg-[#2A3954]" id="step-connector"></div>
+            <div id="step-pill-2" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1B263B] text-[#94A3B8] border border-[#2A3954]">
+              <span>2</span>
+              <span>ባለ 6-አሃዝ ፒን እና ሚስጥር ቃል</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lockout Intrusion Alert Banner -->
+        <div id="intrusion-lockout-box" class="hidden bg-rose-950/80 border-b border-rose-500/40 p-4 text-center space-y-1.5">
+          <div class="text-rose-200 font-extrabold text-sm flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-rose-400 animate-bounce" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <span>የደህንነት ጥሰት ሙከራ ተመዝግቧል — ሲስተሙ ተቆልፏል!</span>
+          </div>
+          <p class="text-xs text-rose-100">ተደጋጋሚ የተሳሳተ መረጃ ስለገባ ለ <span id="lockout-timer" class="font-mono font-extrabold text-amber-300 text-sm">30</span> ሰከንድ ታግዷል።</p>
+        </div>
+
+        <!-- LAYER 1 FORM: Tier/Command Filter + Searchable Unit Selection + Operator ID + Password -->
+        <form id="auth-layer-1-form" onsubmit="verifyLayer1(event)" class="p-6 space-y-4 text-xs sm:text-sm">
+          <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-3 text-[#CBD5E1] flex items-center justify-between text-xs">
+            <span class="font-semibold text-amber-400">እርከን 1፡ የመዋቅር እና የግል ፓስወርድ ማረጋገጫ</span>
+            <span id="attempt-counter-1" class="text-[#94A3B8]">ሙከራ፡ 0 / 3</span>
+          </div>
+
+          <!-- Two-Step Visual Hierarchy Selector + Search -->
+          <div class="bg-[#0B1120]/80 border border-[#2A3954] rounded-2xl p-3.5 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="login-command-filter" class="block text-amber-300 font-semibold mb-1 text-xs">1. ዕዝ / ዋና መምሪያ ይምረጡ</label>
+                <select id="login-command-filter" onchange="populateLoginUnitSelector()" class="w-full bg-[#0f172a] border border-[#2A3954] rounded-xl px-3 py-2.5 text-xs text-[#f8fafc] focus:outline-none focus:border-amber-400">
+                  <option value="ALL">ሁሉም እርከኖች (ማስተር እና 5ቱ ዕዞች)</option>
+                  <option value="hq-central">⭐ ዋና መምሪያ (Master HQ)</option>
+                  <option value="cmd-1">🛡️ ምኒልክ 1ኛ ዕዝ</option>
+                  <option value="cmd-2">🛡️ ቴዎድሮስ 2ኛ ዕዝ</option>
+                  <option value="cmd-3">🛡️ በላይ 3ኛ ዕዝ</option>
+                  <option value="cmd-4">🛡️ አንሻ ሰይድ 4ኛ ዕዝ</option>
+                  <option value="cmd-5">🛡️ አሳምነው 5ኛ ዕዝ</option>
+                </select>
+              </div>
+              <div>
+                <label for="login-unit-search" class="block text-sky-300 font-semibold mb-1 text-xs">2. በስም ወይም በኮድ ይፈልጉ</label>
+                <input type="text" id="login-unit-search" oninput="populateLoginUnitSelector()" placeholder="ምሳሌ፡ 1ኛ ኮር፣ ሻለቃ፣ MNK..." class="w-full bg-[#0f172a] border border-[#2A3954] rounded-xl px-3 py-2.5 text-xs text-[#f8fafc] placeholder-[#64748B] focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+
+            <div>
+              <label for="login-unit-select" class="block text-[#F8FAFC] font-bold mb-1.5 text-xs">3. የሚገቡበት ትክክለኛ እርከን / ክፍል ይምረጡ</label>
+              <select id="login-unit-select" onchange="onLoginUnitChanged()" required class="w-full bg-[#0f172a] border-2 border-amber-500/50 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-[#f8fafc] font-semibold focus:outline-none focus:border-amber-400">
+                <option value="hq-central">⭐ የአፋብን መረጃ እና ደህንነት ዋና መምሪያ (ማስተር)</option>
+              </select>
+              <div id="selected-login-unit-hint" class="mt-1.5 text-[11px] text-emerald-300 font-medium flex items-center justify-between">
+                <span>የተመረጠው ክፍል መታወቂያ (ID)፡ <strong id="hint-op-id" class="font-mono text-amber-300">MST-001</strong></span>
+                <button type="button" onclick="fillSelectedOperatorId()" class="text-sky-400 hover:text-sky-300 underline font-semibold">መታወቂያውን ሙላ</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="login-operator-id" class="block text-[#F8FAFC] font-semibold mb-1.5 text-xs">የክፍሉ ልዩ መታወቂያ (Operator ID)</label>
+            <input type="text" id="login-operator-id" required autocomplete="off" placeholder="ምሳሌ፡ MST-001 ወይም MNK-01" class="w-full bg-[#0f172a] border border-[#2A3954] rounded-xl px-3.5 py-3 text-xs sm:text-sm text-[#f8fafc] placeholder-[#64748B] focus:outline-none focus:border-amber-400 font-mono" />
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-[#F8FAFC] font-semibold mb-1.5 text-xs">የክፍሉ ልዩ የይለፍ ቃል (Unit Password)</label>
+            <div class="relative">
+              <input type="password" id="login-password" required placeholder="የይለፍ ቃል እዚህ ይጻፉ..." class="w-full bg-[#0f172a] border border-[#2A3954] rounded-xl px-3.5 py-3 text-xs sm:text-sm text-[#f8fafc] placeholder-[#64748B] focus:outline-none focus:border-amber-400" />
+              <button type="button" onclick="toggleInputVisibility('login-password')" class="absolute inset-y-0 right-3 flex items-center text-[#94A3B8] hover:text-amber-300 text-xs font-semibold">አሳይ</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-layer-1-submit" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/15 transition flex items-center justify-center gap-2">
+            <span>ደረጃ 1ን አረጋግጥና ወደ ደረጃ 2 እለፍ</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <!-- Streamlined Quick-Pass / One-Click Entry Bar -->
+          <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-emerald-200">
+              <span class="font-bold">⚡ ፈጣን መግቢያ (Quick-Pass)</span>
+              <span>ፓስወርድ ሳይጽፉ በተመረጠው ክፍል በቀጥታ ለማለፍ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="autoFillBothLayers()" class="py-2.5 px-3 rounded-xl bg-[#1B263B] hover:bg-[#23314C] text-sky-300 border border-sky-500/40 font-bold text-xs transition flex items-center justify-center gap-1.5">
+                <span>🔑 ቁልፎቹን ራስ-ሰር ሙላ</span>
+              </button>
+              <button type="button" onclick="quickPassLogin()" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>በቀጥታ እለፍና ግባ (Quick-Pass)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Helper Accordion for Master & Sample Unit Credentials -->
+          <div class="pt-2 border-t border-[#2A3954]/80">
+            <button type="button" onclick="document.getElementById('default-keys-drawer').classList.toggle('hidden')" class="w-full text-center text-xs text-sky-400 hover:text-sky-300 font-semibold flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span>የሙከራ ማስተር እና የክፍሎች ናሙና ቁልፎች (Sample Keys)</span>
+            </button>
+            <div id="default-keys-drawer" class="hidden mt-2.5 bg-[#0B1120] border border-[#2A3954] rounded-xl p-3.5 text-xs text-[#CBD5E1] space-y-2">
+              <p class="text-amber-400 font-bold">ማስታወሻ፡ ሙሉ የሁሉንም ዕዞች፣ ኮሮች፣ ክፍለ ጦሮች እና ሻለቃዎች ፓስወርድ ለማየት እና ለመስጠት በማስተር (HQ) ይግቡ፦</p>
+              <div class="space-y-1.5 font-mono bg-[#131C31] p-2.5 rounded-lg border border-[#2A3954] text-[11px] leading-relaxed">
+                <div>• <span class="text-amber-300 font-bold">ማስተር (ዋና መምሪያ):</span> ID: <span class="text-white">MST-001</span> | Pass: <span class="text-white">AFABN@2026</span> | PIN: <span class="text-emerald-300">902601</span> | ቃል: <span class="text-sky-300">ንስር</span></div>
+                <div>• <span class="text-purple-300 font-bold">ምኒልክ 1ኛ ዕዝ:</span> ID: <span class="text-white">MNK-01</span> | Pass: <span class="text-white">MNK#8811</span> | PIN: <span class="text-emerald-300">118821</span> | ቃል: <span class="text-sky-300">አንበሳ</span></div>
+                <div>• <span class="text-sky-300 font-bold">ምኒልክ 1ኛ ዕዝ > 1ኛ ኮር:</span> ID: <span class="text-white">MNK-C1</span> | Pass: <span class="text-white">MC1#4410</span> | PIN: <span class="text-emerald-300">104411</span> | ቃል: <span class="text-sky-300">ጎንደር</span></div>
+                <div>• <span class="text-emerald-300 font-bold">ምኒልክ > 1ኛ ኮር > 1ኛ ክፍለ ጦር:</span> ID: <span class="text-white">MNK-C1-D1</span> | Pass: <span class="text-white">MD1#7721</span> | PIN: <span class="text-emerald-300">117721</span> | ቃል: <span class="text-sky-300">ጣና</span></div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <!-- LAYER 2 FORM: Unique 6-Digit Secret PIN + Unique Secret Word -->
+        <form id="auth-layer-2-form" onsubmit="verifyLayer2(event)" class="hidden p-6 space-y-4 text-xs sm:text-sm">
+          <div class="bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-3.5 text-emerald-100 flex items-center justify-between text-xs">
+            <div>
+              <div class="font-bold">✓ ደረጃ 1 ተረጋግጧል (<span id="layer2-unit-label" class="text-amber-300"></span>)</div>
+              <div class="text-emerald-300/90 mt-0.5">እርከን 2፡ የክፍሉ ባለ 6-አሃዝ ፒን እና ሚስጥራዊ ቃል</div>
+            </div>
+            <span id="attempt-counter-2" class="text-amber-300 font-bold">ሙከራ፡ 0 / 3</span>
+          </div>
+
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1.5 text-xs">የክፍሉ ባለ 6-አሃዝ ሚስጥራዊ ፒን ኮድ (6-Digit Security PIN)</label>
+            <input type="password" id="login-pin" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" placeholder="••••••" class="w-full bg-[#0B1120] border border-emerald-500/50 rounded-xl px-4 py-3 text-center text-lg tracking-[0.5em] font-mono text-emerald-300 placeholder-[#64748B] focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1.5 text-xs">የክፍሉ ሚስጥራዊ መለያ ቃል (Unit Secret Word)</label>
+            <input type="password" id="login-token" required autocomplete="off" placeholder="የክፍሉን ሚስጥራዊ ቃል ያስገቡ..." class="w-full bg-[#0B1120] border border-emerald-500/50 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-1">
+            <button type="button" onclick="backToLayer1()" class="px-4 py-3 rounded-xl bg-[#1B263B] hover:bg-[#23314C] text-[#CBD5E1] border border-[#2A3954] font-bold transition text-xs">
+              ← ተመለስ
+            </button>
+            <button type="submit" id="btn-layer-2-submit" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/15 transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+              <span>ሲስተሙን ክፈትና ግባ</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Bottom Security Notice -->
+    <div class="bg-[#080D19] border-t border-[#1B263B] py-2.5 px-4 text-center text-xs text-[#94A3B8]">
+      የአፋብን መረጃ እና ደህንነት — ኦፍላይን ምስጢራዊ መረጃ መቆጣጠሪያ ሲስተም | በማስተር ቁጥጥር ስር የተዋቀረ
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PROTECTED MAIN APPLICATION SHELL (Hidden until 2-Factor Auth passes)   -->
+  <!-- ===================================================================== -->
+  <div id="protected-app-shell" class="hidden min-h-screen flex flex-col">
+
+  <!-- Top Security Classification Banner -->
+  <div class="bg-gradient-to-r from-[#131C31] via-[#1E293B] to-[#131C31] border-b border-amber-500/30 text-amber-200 text-xs py-1.5 px-4 text-center font-semibold tracking-wide flex items-center justify-center gap-2">
+    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+    <span>ጥብቅ ሚስጥር — የአፋብን መረጃ እና ደህንነት መቆጣጠሪያ ሲስተም (OFFLINE SECURE NODE)</span>
+  </div>
+
+  <!-- Main Header -->
+  <header class="bg-[#131C31]/95 backdrop-blur-md border-b border-[#2A3954] sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        
+        <!-- Brand & Customizable Logo -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <!-- Logo Container -->
+            <div class="relative group">
+              <div id="logo-display" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#0B1120] border-2 border-amber-400/70 flex items-center justify-center overflow-hidden shadow-md">
+                <!-- Default Tactical SVG Emblem -->
+                <svg id="default-logo-svg" viewBox="0 0 100 100" class="w-10 h-10 text-amber-400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M50 6L88 22V48C88 71.5 71.8 90.8 50 96C28.2 90.8 12 71.5 12 48V22L50 6Z" fill="#0B1120" stroke="currentColor" stroke-width="4"/>
+                  <path d="M50 14L80 27V48C80 67.2 66.8 83 50 87.5C33.2 83 20 67.2 20 48V27L50 14Z" stroke="#10B981" stroke-width="2" stroke-dasharray="4 2"/>
+                  <path d="M26 50C32 39 40 34 50 34C60 34 68 39 74 50C68 61 60 66 50 66C40 66 32 61 26 50Z" stroke="currentColor" stroke-width="3"/>
+                  <circle cx="50" cy="50" r="8" fill="#F59E0B"/>
+                  <circle cx="50" cy="50" r="3" fill="#0B1120"/>
+                  <polygon points="50,18 52,24 58,24 53,28 55,33 50,30 45,33 47,28 42,24 48,24" fill="#F59E0B"/>
+                </svg>
+                <img id="custom-logo-img" src="" alt="የአፋብን ሎጎ" class="hidden w-full h-full object-cover" />
+              </div>
+              <label for="logo-upload-input" title="ሎጎ ቀይር" class="cursor-pointer absolute -bottom-1.5 -right-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg p-1 shadow-md transition transform hover:scale-105">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </label>
+              <input type="file" id="logo-upload-input" accept="image/*" class="hidden" />
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-base sm:text-xl font-extrabold text-amber-400 tracking-tight">የአፋብን መረጃ እና ደህንነት</h1>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-950/90 text-emerald-300 border border-emerald-500/40">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  ኦፍላይን ዝግጁ
+                </span>
+              </div>
+              <p class="text-xs text-[#CBD5E1] mt-0.5">የተዋረድ መረጃ፣ ወኪሎች እና A1–F6 ትንተና መቆጣጠሪያ ሲስተም</p>
+            </div>
+          </div>
+
+          <!-- Mobile Logo Quick Trigger -->
+          <div class="flex lg:hidden items-center gap-1.5">
+            <button onclick="openLogoModal()" class="px-3 py-2 rounded-xl bg-[#1B263B] hover:bg-[#23314C] border border-[#2A3954] text-xs font-semibold text-amber-300" title="ሎጎ ማስተካከያ">
+              ሎጎ
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Security Clearance & Actions Bar -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-[#0B1120] p-2 rounded-2xl border border-[#2A3954]">
+          <div class="flex items-center gap-1.5 px-2 text-xs text-amber-400 font-bold whitespace-nowrap">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span>የገቡበት ክፍል:</span>
+          </div>
+          <div id="locked-clearance-display" class="bg-[#1B263B] text-emerald-300 text-xs sm:text-sm font-bold rounded-xl px-3 py-2 border border-emerald-500/40 truncate">
+            <!-- Displays authenticated unit strictly -->
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button onclick="openLogoModal()" class="hidden lg:inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#1B263B] hover:bg-[#23314C] text-[#F1F5F9] border border-[#2A3954] text-xs font-semibold transition">
+              <span>ሎጎ ቀይር</span>
+            </button>
+            <button id="btn-header-master-vault" onclick="switchTab('master_vault')" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow transition" title="የሁሉንም እዞች፣ ኮሮች፣ ክፍለ ጦሮች እና ሻለቃዎች ፓስወርድ መስጫ እና መቆጣጠሪያ">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span>የማስተር ፓስወርድ መስጫ</span>
+            </button>
+            <button id="btn-header-own-pass" onclick="openSecuritySettingsModal(activeRoleUnitId)" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#1B263B] hover:bg-[#23314C] text-amber-300 border border-amber-500/40 text-xs font-semibold transition" title="የራስዎን ክፍል ፓስወርድ እና ፒን ኮድ ቀይር">
+              <span>የግል ፓስወርድ</span>
+            </button>
+            <button onclick="exportDataJSON()" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 border border-emerald-500/40 text-xs font-semibold transition">
+              <span>ዳታ አውርድ</span>
+            </button>
+            <label for="import-json-input" class="cursor-pointer inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-sky-950/90 hover:bg-sky-900 text-sky-200 border border-sky-500/40 text-xs font-semibold transition">
+              <span>ዳታ ጫን</span>
+            </label>
+            <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+            <button onclick="lockSystemSession()" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>ቆልፍ / ውጣ</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Security Isolation Notice Bar -->
+  <div id="clearance-banner" class="bg-[#131C31] border-b border-[#2A3954] px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-[#F1F5F9]">
+        <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold" id="current-role-badge">ዋና መምሪያ</span>
+        <span id="clearance-description" class="text-[#CBD5E1]">ሁሉንም ዕዞች፣ ኮሮች፣ ክፍለ ጦሮች እና ሻለቃዎች የማየት፣ የማስተዳደር እና ፓስወርድ የመስጠት ሙሉ ስልጣን አለዎት።</span>
+      </div>
+      <div class="flex items-center gap-2 text-[#94A3B8]">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span>ጥብቅ የጎንዮሽ እና የላይኛው እርከን እገዳ ገቢር ነው (Strict Isolation)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace Layout -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    
+    <!-- LEFT SIDEBAR: Organizational Hierarchy Tree -->
+    <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-4">
+      <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 shadow-lg flex flex-col">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#2A3954]">
+          <div>
+            <h2 class="text-sm font-bold text-amber-400 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <span>የመዋቅር ሰንሰለት</span>
+            </h2>
+            <p class="text-xs text-[#94A3B8] mt-0.5">ዕዝ ➔ ኮር ➔ ክፍለ ጦር ➔ ሻለቃ</p>
+          </div>
+          <button id="btn-expand-structure" onclick="openAddUnitModal()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition flex items-center gap-1">
+            <span>+ አስፋ</span>
+          </button>
+        </div>
+
+        <!-- Search filter inside tree -->
+        <div class="mt-3">
+          <input type="text" id="tree-search" oninput="renderHierarchyTree()" placeholder="ክፍል ፈልግ (ምሳሌ፡ 1ኛ ኮር፣ ሻለቃ)..." class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-xs text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <!-- Tree Container -->
+        <div id="hierarchy-tree-container" class="mt-3 space-y-1.5 max-h-[60vh] overflow-y-auto pr-1">
+          <!-- Dynamically rendered tree -->
+        </div>
+      </div>
+
+      <!-- Quick Stats Card -->
+      <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 shadow-lg">
+        <h3 class="text-xs font-bold text-[#CBD5E1] uppercase tracking-wider mb-3">በእርስዎ እይታ ስር ያለ አሃዝ</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-3">
+            <div class="text-xs text-[#94A3B8]">ኃላፊዎችና ባለሙያዎች</div>
+            <div id="stat-personnel" class="text-lg font-extrabold text-amber-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-3">
+            <div class="text-xs text-[#94A3B8]">የተመዘገቡ ወኪሎች</div>
+            <div id="stat-agents" class="text-lg font-extrabold text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-3">
+            <div class="text-xs text-[#94A3B8]">የዕለት ሪፖርቶች</div>
+            <div id="stat-reports" class="text-lg font-extrabold text-sky-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-3">
+            <div class="text-xs text-[#94A3B8]">የሚታዩ ክፍሎች</div>
+            <div id="stat-units" class="text-lg font-extrabold text-purple-300 mt-0.5">0</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT AREA -->
+    <main class="lg:col-span-8 xl:col-span-9 flex flex-col gap-4">
+      
+      <!-- Selected Unit Header & Actions -->
+      <div class="bg-gradient-to-br from-[#131C31] to-[#1B263B] border border-[#2A3954] rounded-2xl p-4 sm:p-5 shadow-lg">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="selected-unit-type-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">ዋና መምሪያ</span>
+              <span id="selected-unit-breadcrumb" class="text-xs text-[#94A3B8]">የአፋብን መረጃ እና ደህንነት</span>
+            </div>
+            <h2 id="selected-unit-title" class="text-xl sm:text-2xl font-extrabold text-[#F1F5F9] mt-1.5">ማዕከላዊ ዋና መምሪያ</h2>
+            <p id="selected-unit-chief-summary" class="text-xs sm:text-sm text-[#CBD5E1] mt-1">የመረጃ ኃላፊ፡ <span class="text-amber-300 font-semibold">ዋና የመረጃ ዳይሬክተር</span></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-unit-credential-card" onclick="openSecuritySettingsModal(selectedUnitId)" class="hidden px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/50 text-xs font-bold transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span>የዚህን ክፍል ፓስወርድ ስጥ/ቀይር</span>
+            </button>
+            <button onclick="openEditUnitModal()" id="btn-edit-unit" class="px-3.5 py-2 rounded-xl bg-[#0B1120] hover:bg-[#1B263B] text-[#F1F5F9] border border-[#2A3954] text-xs font-semibold transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              <span>ክፍሉን ኤዲት አድርግ</span>
+            </button>
+            <button onclick="openAddUnitModal()" id="btn-add-subunit-main" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>ንዑስ ክፍል ጨምር</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div id="main-tabs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-5 pt-4 border-t border-[#2A3954]">
+          <button onclick="switchTab('reports')" id="tab-btn-reports" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>የዕለት ሪፖርት (A1–F6)</span>
+          </button>
+          <button onclick="switchTab('watchlist')" id="tab-btn-watchlist" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-rose-300 hover:bg-[#23314C] border border-rose-500/40">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <span>ተጠራጣሪ / መጠራት የሌለባቸው</span>
+          </button>
+          <button onclick="switchTab('personnel')" id="tab-btn-personnel" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-[#CBD5E1] hover:bg-[#23314C] border border-[#2A3954]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>ኃላፊዎች እና ባለሙያዎች</span>
+          </button>
+          <button onclick="switchTab('agents')" id="tab-btn-agents" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-[#CBD5E1] hover:bg-[#23314C] border border-[#2A3954]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            <span>የወኪሎች ዝርዝር</span>
+          </button>
+          <button onclick="switchTab('matrix')" id="tab-btn-matrix" class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-[#CBD5E1] hover:bg-[#23314C] border border-[#2A3954]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>የA1–F6 መመሪያ</span>
+          </button>
+          <!-- MASTER-ONLY CREDENTIALS TAB -->
+          <button onclick="switchTab('master_vault')" id="tab-btn-master_vault" class="hidden tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-amber-300 hover:bg-[#23314C] border border-amber-500/40">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+            <span>የማስተር ፓስወርድ መቆጣጠሪያ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB: WATCHLIST / SUSPECTS / CRIMINALS / DO-NOT-CALL REGISTRY -->
+      <section id="tab-content-watchlist" class="hidden space-y-4">
+        <div class="bg-[#131C31] border border-rose-500/40 rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-[#2A3954]">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">ጥብቅ ቁጥጥር እና ማጣሪያ</span>
+                <h3 class="text-base sm:text-lg font-extrabold text-rose-300">ተጠራጣሪዎች፣ ወንጀለኞች እና በመዋቅሩ መጠራት የሌለባቸው ዝርዝር</h3>
+              </div>
+              <p class="text-xs text-[#CBD5E1] mt-1">በእያንዳንዱ ዕዝ፣ ኮር፣ ክፍለ ጦር እና ሻለቃ የሚመዘገቡ ተጠራጣሪዎች፣ ወንጀለኞች፣ ሰርጎ ገቦች እና በመዋቅሩ መጠራት/መመልመል የሌለባቸው ግለሰቦች ቋሚ መዝገብ።</p>
+            </div>
+            <button onclick="openWatchlistModal()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5 self-start sm:self-auto shrink-0">
+              <span>+ አዲስ ተጠራጣሪ / የታገደ ግለሰብ መዝግብ</span>
+            </button>
+          </div>
+
+          <!-- Quick Vetting Search & Category Filter -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 bg-[#0B1120] p-3 rounded-xl border border-[#2A3954]">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-amber-300 font-semibold mb-1">ፈጣን ማጣሪያ (በስም፣ በስልክ ቁጥር፣ በመታወቂያ ወይም በአካባቢ ያረጋግጡ)</label>
+              <input type="text" id="watchlist-search" oninput="renderWatchlist()" placeholder="ስም ወይም ስልክ ቁጥር በማስገባት መጠራት የሌለባቸው ዝርዝር ውስጥ መኖሩን ያረጋግጡ..." class="w-full bg-[#131C31] border border-[#2A3954] rounded-xl px-3.5 py-2 text-xs text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-rose-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#CBD5E1] font-semibold mb-1">በምድብ ለይ</label>
+              <select id="watchlist-category-filter" onchange="renderWatchlist()" class="w-full bg-[#131C31] border border-[#2A3954] rounded-xl px-3 py-2 text-xs text-[#F1F5F9] focus:outline-none focus:border-rose-400">
+                <option value="ALL">ሁሉም ምድቦች</option>
+                <option value="መጠራት የሌለበት">🚫 በመዋቅሩ መጠራት የሌለበት (Do-Not-Call)</option>
+                <option value="ተጠራጣሪ">⚠️ ተጠራጣሪ (Suspect)</option>
+                <option value="ወንጀለኛ">🚨 ወንጀለኛ (Criminal)</option>
+                <option value="ሰርጎ ገብ">🕵️ ሰርጎ ገብ / አሳሳች (Infiltrator)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Watchlist Responsive Table -->
+          <div class="overflow-x-auto rounded-xl border border-[#2A3954]">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#0B1120] text-[#CBD5E1] border-b border-[#2A3954]">
+                  <th class="py-3 px-3 font-bold">ሙሉ ስም እና መለያ</th>
+                  <th class="py-3 px-3 font-bold">ምድብ / እገዳ</th>
+                  <th class="py-3 px-3 font-bold">የመዘገበው መዋቅር</th>
+                  <th class="py-3 px-3 font-bold">ስልክ እና አድራሻ</th>
+                  <th class="py-3 px-3 font-bold">የተጠረጠረበት / የታገደበት ምክንያት</th>
+                  <th class="py-3 px-3 font-bold">የአደጋ ደረጃ</th>
+                  <th class="py-3 px-3 font-bold text-right">እርምጃ</th>
+                </tr>
+              </thead>
+              <tbody id="watchlist-table-body" class="divide-y divide-[#2A3954]/80 bg-[#131C31]">
+                <!-- Dynamically rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: DAILY INTELLIGENCE REPORTS & A1-F6 ANALYSIS -->
+      <section id="tab-content-reports" class="space-y-4">
+        <!-- New Report Composer -->
+        <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-bold text-amber-400">አዲስ የዕለት ተዕለት የመረጃ ሪፖርት እና A1–F6 ትንተና መላኪያ</h3>
+            <span class="text-xs text-[#CBD5E1] bg-[#0B1120] px-3 py-1 rounded-lg border border-[#2A3954]">ሪፖርቱ ወደ ላይኛው እርከን ብቻ ይተላለፋል</span>
+          </div>
+
+          <form id="report-form" onsubmit="submitReport(event)" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-[#F1F5F9] mb-1">ላኪ ክፍል (ከእርስዎ ስልጣን ስር)</label>
+                <select id="report-unit-select" required class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#F1F5F9] focus:outline-none focus:border-amber-400">
+                  <!-- Populated dynamically with allowed units -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#F1F5F9] mb-1">የሪፖርቱ ርዕስ / ጉዳይ</label>
+                <input type="text" id="report-title" required placeholder="ምሳሌ፡ የጠላት እንቅስቃሴ ቅኝት..." class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-[#F1F5F9] mb-1">የአስቸኳይነት ደረጃ</label>
+                <select id="report-priority" class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-xs sm:text-sm text-[#F1F5F9] focus:outline-none focus:border-amber-400">
+                  <option value="መደበኛ">መደበኛ (Routine)</option>
+                  <option value="አስቸኳይ">አስቸኳይ (Urgent)</option>
+                  <option value="እጅግ አስቸኳይ">እጅግ አስቸኳይ (Flash / Critical)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- A1 - F6 Evaluation Matrix Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#0B1120] p-3.5 rounded-xl border border-[#2A3954]">
+              <div>
+                <label class="block text-xs font-semibold text-amber-300 mb-1">የምንጭ ተአማኒነት (A – F)</label>
+                <select id="report-source-rating" class="w-full bg-[#1B263B] border border-[#2A3954] rounded-xl px-3 py-2 text-xs text-[#F1F5F9] focus:outline-none focus:border-amber-400">
+                  <option value="A">A - ሙሉ በሙሉ አስተማማኝ</option>
+                  <option value="B" selected>B - ብዙ ጊዜ አስተማማኝ</option>
+                  <option value="C">C - በመጠኑ አስተማማኝ</option>
+                  <option value="D">D - ብዙ ጊዜ አስተማማኝ ያልሆነ</option>
+                  <option value="E">E - አስተማማኝ ያልሆነ</option>
+                  <option value="F">F - ተአማኒነቱ የማይታወቅ (F)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-emerald-300 mb-1">የመረጃው እውነተኛነት (1 – 6)</label>
+                <select id="report-info-rating" class="w-full bg-[#1B263B] border border-[#2A3954] rounded-xl px-3 py-2 text-xs text-[#F1F5F9] focus:outline-none focus:border-amber-400">
+                  <option value="1">1 - በሌላ ምንጭ የተረጋገጠ</option>
+                  <option value="2" selected>2 - ምናልባት እውነት የሆነ</option>
+                  <option value="3">3 - ሊሆን የሚችል</option>
+                  <option value="4">4 - አጠራጣሪ</option>
+                  <option value="5">5 - የማይመስል</option>
+                  <option value="6">6 - እውነተኛነቱ ሊገመገም የማይችል (6)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-sky-300 mb-1">የመረጃው ምንጭ / ወኪል ኮድ</label>
+                <input type="text" id="report-source-code" placeholder="ምሳሌ፡ ወኪል-042 ወይም የቅኝት ቡድን" class="w-full bg-[#1B263B] border border-[#2A3954] rounded-xl px-3 py-2 text-xs text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#F1F5F9] mb-1">ዝርዝር የመረጃ ሪፖርት እና የእውነት ትንተና</label>
+              <textarea id="report-body" rows="3" required placeholder="የተገኘውን መረጃ፣ ቦታ፣ ሰዓት እና የትንተና ማጠቃለያ እዚህ ይጻፉ..." class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <p class="text-xs text-[#94A3B8]">ማሳሰቢያ፡ ሪፖርቱ ሲላክ አቻ ክፍሎች ወይም የታችኛው እርከን ክፍሎች ማየት አይችሉም።</p>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/15 transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                <span>ሪፖርቱን ላክ እና መዝግብ</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Reports Feed & Filter -->
+        <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 class="text-base font-bold text-[#F1F5F9]">የተላኩ የዕለት ሪፖርቶች እና ትንተናዎች</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="report-search" oninput="renderReports()" placeholder="በሪፖርት ቃል ወይም A1/F6 ፈልግ..." class="bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2 text-xs text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-amber-400" />
+              <select id="report-filter-rating" onchange="renderReports()" class="bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2 text-xs text-[#F1F5F9] focus:outline-none focus:border-amber-400">
+                <option value="ALL">ሁሉም ደረጃዎች (A1–F6)</option>
+                <option value="A">ምንጭ A (አስተማማኝ)</option>
+                <option value="B">ምንጭ B</option>
+                <option value="C">ምንጭ C</option>
+                <option value="F6">F6 (ያልተረጋገጠ)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="reports-list-container" class="space-y-3">
+            <!-- Dynamically rendered reports -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INTELLIGENCE CHIEFS & ANALYSTS (የመረጃ ኃላፊዎች እና ባለሙያዎች) -->
+      <section id="tab-content-personnel" class="hidden space-y-4">
+        <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-amber-400">የመረጃ ኃላፊዎች እና የመረጃ ባለሙያዎች መዝገብ</h3>
+              <p class="text-xs text-[#CBD5E1] mt-0.5">የየእዞቹ፣ የኮሮች፣ የክፍለ ጦሮች እና የሻለቃዎች የመረጃ ኃላፊዎችና ባለሙያዎች ዝርዝር እና ክትትል</p>
+            </div>
+            <button onclick="openPersonnelModal()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow transition flex items-center gap-1.5 self-start sm:self-auto">
+              <span>+ አዲስ ኃላፊ / ባለሙያ መዝግብ</span>
+            </button>
+          </div>
+
+          <!-- Search -->
+          <div class="mb-3">
+            <input type="text" id="personnel-search" oninput="renderPersonnel()" placeholder="በስም፣ በመታወቂያ ቁጥር፣ በስልክ ወይም በክፍል ፈልግ..." class="w-full sm:w-80 bg-[#0B1120] border border-[#2A3954] rounded-xl px-3.5 py-2.5 text-xs text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto rounded-xl border border-[#2A3954]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#0B1120] text-[#CBD5E1] border-b border-[#2A3954] text-xs">
+                  <th class="py-3 px-3.5 font-bold">ሙሉ ስም</th>
+                  <th class="py-3 px-3.5 font-bold">የስራ ድርሻ / ማዕረግ</th>
+                  <th class="py-3 px-3.5 font-bold">የተመደበበት ክፍል</th>
+                  <th class="py-3 px-3.5 font-bold">የመታወቂያ ቁጥር</th>
+                  <th class="py-3 px-3.5 font-bold">ስልክ ቁጥር</th>
+                  <th class="py-3 px-3.5 font-bold">ክትትል / ሁኔታ</th>
+                  <th class="py-3 px-3.5 font-bold text-right">እርምጃ</th>
+                </tr>
+              </thead>
+              <tbody id="personnel-table-body" class="divide-y divide-[#2A3954]/80 bg-[#131C31]">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: FIELD AGENTS DIRECTORY (የወኪሎች ዝርዝር) -->
+      <section id="tab-content-agents" class="hidden space-y-4">
+        <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 sm:p-5 shadow-lg">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-emerald-400">የመረጃ ወኪሎች ሚስጥራዊ መዝገብ</h3>
+              <p class="text-xs text-[#CBD5E1] mt-0.5">የእያንዳንዱ እዝ፣ ኮር፣ ክፍለ ጦር እና ሻለቃ ወኪሎች ስም፣ መታወቂያ ቁጥር፣ ስልክ እና የስምሪት ቀጠና</p>
+            </div>
+            <button onclick="openAgentModal()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow transition flex items-center gap-1.5 self-start sm:self-auto">
+              <span>+ አዲስ ወኪል መዝግብ</span>
+            </button>
+          </div>
+
+          <div class="mb-3">
+            <input type="text" id="agent-search" oninput="renderAgents()" placeholder="በወኪል ስም/ኮድ፣ መታወቂያ ቁጥር ወይም ስልክ ፈልግ..." class="w-full sm:w-80 bg-[#0B1120] border border-[#2A3954] rounded-xl px-3.5 py-2.5 text-xs text-[#F1F5F9] placeholder-[#64748B] focus:outline-none focus:border-emerald-400" />
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-[#2A3954]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#0B1120] text-[#CBD5E1] border-b border-[#2A3954] text-xs">
+                  <th class="py-3 px-3.5 font-bold">የወኪል ስም / ሚስጥር ኮድ</th>
+                  <th class="py-3 px-3.5 font-bold">ተጠሪ ክፍል</th>
+                  <th class="py-3 px-3.5 font-bold">የመታወቂያ ቁጥር</th>
+                  <th class="py-3 px-3.5 font-bold">ስልክ ቁጥር</th>
+                  <th class="py-3 px-3.5 font-bold">የስምሪት ቀጠና</th>
+                  <th class="py-3 px-3.5 font-bold">ተአማኒነት</th>
+                  <th class="py-3 px-3.5 font-bold text-right">እርምጃ</th>
+                </tr>
+              </thead>
+              <tbody id="agents-table-body" class="divide-y divide-[#2A3954]/80 bg-[#131C31]">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: A1-F6 INTELLIGENCE EVALUATION MATRIX GUIDE -->
+      <section id="tab-content-matrix" class="hidden space-y-4">
+        <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl p-4 sm:p-6 shadow-lg">
+          <h3 class="text-lg font-extrabold text-amber-400 mb-2">የመረጃ ምዘና እና የእውነት ትንተና መስፈርት (A1 – F6 System)</h3>
+          <p class="text-xs sm:text-sm text-[#CBD5E1] mb-5 leading-relaxed">
+            ማንኛውም ከሻለቃ እስከ ዕዝ ድረስ የሚላክ የመረጃ ሪፖርት የምንጩን ተአማኒነት (ከ <strong>A</strong> እስከ <strong>F</strong>) እና የመረጃውን እውነተኛነት (ከ <strong>1</strong> እስከ <strong>6</strong>) በማጣመር መመዘን አለበት። ለምሳሌ <strong>A1</strong> ማለት ሙሉ በሙሉ አስተማማኝ ምንጭ እና የተረጋገጠ እውነተኛ መረጃ ሲሆን፣ <strong>F6</strong> ደግሞ ተአማኒነቱ እና እውነተኛነቱ ገና ያልተረጋገጠ ጥሬ መረጃ ማለት ነው።
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Source Reliability A-F -->
+            <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-4">
+              <h4 class="text-sm font-bold text-amber-300 mb-3 pb-2 border-b border-[#2A3954]">1. የምንጭ ተአማኒነት (Source Reliability: A – F)</h4>
+              <ul class="space-y-2.5 text-xs text-[#F1F5F9]">
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">A</span> <span><strong>ሙሉ በሙሉ አስተማማኝ፦</strong> ምንም ጥርጣሬ የሌለበት፣ ከዚህ ቀደም በተደጋጋሚ ትክክለኛ መረጃ የሰጠ ምንጭ።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-200 font-bold">B</span> <span><strong>ብዙ ጊዜ አስተማማኝ፦</strong> አብዛኛውን ጊዜ ትክክለኛ መረጃ የሚያቀርብ የታወቀ ምንጭ።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">C</span> <span><strong>በመጠኑ አስተማማኝ፦</strong> አንዳንድ ጊዜ ትክክለኛ መረጃ የሚሰጥ ነገር ግን ተጨማሪ ማጣሪያ የሚያስፈልገው።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">D</span> <span><strong>ብዙ ጊዜ አስተማማኝ ያልሆነ፦</strong> ብዙ ጊዜ ስህተት የሚሰራ ወይም ያልተረጋገጠ ወሬ የሚያመጣ።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">E</span> <span><strong>አስተማማኝ ያልሆነ፦</strong> ሆን ብሎ የተሳሳተ መረጃ ሊሰጥ የሚችል ወይም እምነት የማይጣልበት።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">F</span> <span><strong>ተአማኒነቱ የማይታወቅ፦</strong> አዲስ ምንጭ በመሆኑ ተአማኒነቱን ለመመዘን በቂ መረጃ የሌለበት።</span></li>
+              </ul>
+            </div>
+
+            <!-- Information Credibility 1-6 -->
+            <div class="bg-[#0B1120] border border-[#2A3954] rounded-xl p-4">
+              <h4 class="text-sm font-bold text-emerald-300 mb-3 pb-2 border-b border-[#2A3954]">2. የመረጃው እውነተኛነት (Information Credibility: 1 – 6)</h4>
+              <ul class="space-y-2.5 text-xs text-[#F1F5F9]">
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">1</span> <span><strong>በሌላ ምንጭ የተረጋገጠ፦</strong> ከሌሎች ገለልተኛ ምንጮች ጋር የሚስማማና ሙሉ በሙሉ የተረጋገጠ እውነት።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-200 font-bold">2</span> <span><strong>ምናልባት እውነት የሆነ፦</strong> ገና በሌላ ምንጭ ባይረጋገጥም ምክንያታዊና ከነባራዊ ሁኔታ ጋር የሚሄድ።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">3</span> <span><strong>ሊሆን የሚችል፦</strong> ከፊል እውነታ ያለው ነገር ግን ተጨማሪ ክትትል የሚጠይቅ።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">4</span> <span><strong>አጠራጣሪ፦</strong> እርስ በርሱ የሚጋጭ ወይም ከነባራዊ ሁኔታ ጋር የማይጣጣም።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">5</span> <span><strong>የማይመስል፦</strong> የጠላት የማሳሳቻ ፕሮፓጋንዳ (Disinformation) ሊሆን የሚችል።</span></li>
+                <li class="flex gap-2.5"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">6</span> <span><strong>እውነተኛነቱ ሊገመገም የማይችል (6)፦</strong> መረጃውን ለማረጋገጥ የሚያስችል መነሻ የሌለው።</span></li>
+              </ul>
+            </div>
+  <!-- Watchlist / Suspects / Do-Not-Call Modal -->
+  <div id="watchlist-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131C31] border border-rose-500/40 rounded-2xl max-w-lg w-full p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-[#2A3954]">
+        <h3 id="watchlist-modal-title" class="text-base font-bold text-rose-300">ተጠራጣሪ / ወንጀለኛ / መጠራት የሌለበት መዝግብ</h3>
+        <button onclick="closeModal('watchlist-modal')" class="text-[#94A3B8] hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveWatchlistEntry(event)" class="py-4 space-y-3 text-xs">
+        <input type="hidden" id="wl-id" />
+        <div>
+          <label class="block text-[#F1F5F9] font-semibold mb-1">የሚመዘገብበት ክፍል / መዋቅር</label>
+          <select id="wl-unit" required class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] focus:outline-none focus:border-rose-400"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1">ሙሉ ስም</label>
+            <input type="text" id="wl-name" required placeholder="የግለሰቡ ሙሉ ስም..." class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] focus:outline-none focus:border-rose-400" />
+          </div>
+          <div>
+            <label class="block text-rose-300 font-semibold mb-1">ምድብ / የእገዳ ሁኔታ</label>
+            <select id="wl-category" required class="w-full bg-[#0B1120] border border-rose-500/40 rounded-xl px-3 py-2.5 text-[#F1F5F9] focus:outline-none focus:border-rose-400">
+              <option value="መጠራት የሌለበት">🚫 በመዋቅሩ መጠራት የሌለበት (Do-Not-Call)</option>
+              <option value="ተጠራጣሪ">⚠️ ተጠራጣሪ (Suspect)</option>
+              <option value="ወንጀለኛ">🚨 ወንጀለኛ (Criminal)</option>
+              <option value="ሰርጎ ገብ">🕵️ ሰርጎ ገብ / አሳሳች (Infiltrator)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1">የመታወቂያ / መዝገብ ቁጥር</label>
+            <input type="text" id="wl-badge" placeholder="ምሳሌ፡ WL-204 ወይም መታወቂያ ቁጥር" class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] font-mono focus:outline-none focus:border-rose-400" />
+          </div>
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1">ስልክ ቁጥር</label>
+            <input type="text" id="wl-phone" placeholder="09XX-XXXXXX" class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] font-mono focus:outline-none focus:border-rose-400" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1">አድራሻ / የሚገኝበት አካባቢ</label>
+            <input type="text" id="wl-location" required placeholder="ከተማ / ወረዳ / ቀጠና..." class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] focus:outline-none focus:border-rose-400" />
+          </div>
+          <div>
+            <label class="block text-amber-300 font-semibold mb-1">የአደጋ ደረጃ</label>
+            <select id="wl-threat" class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] focus:outline-none focus:border-rose-400">
+              <option value="ከፍተኛ">ከፍተኛ አደጋ (High Risk)</option>
+              <option value="መካከለኛ" selected>መካከለኛ (Medium Risk)</option>
+              <option value="ዝቅተኛ">ዝቅተኛ (Low Risk)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[#F1F5F9] font-semibold mb-1">የተጠረጠረበት ወይም በመዋቅሩ መጠራት የሌለበት ምክንያት (ዝርዝር)</label>
+          <textarea id="wl-reason" rows="3" required placeholder="ግለሰቡ ለምን እንደተጠረጠረ፣ የፈጸመው ወንጀል ወይም በመዋቅሩ መጠራት የሌለበት ምክንያት..." class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2 text-[#F1F5F9] focus:outline-none focus:border-rose-400"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('watchlist-modal')" class="px-4 py-2 rounded-xl bg-[#1B263B] text-[#CBD5E1]">ሰርዝ</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold">መዝግብ እና አስቀምጥ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  <!-- 7. Security Credentials Manager Modal (የይለፍ ቃል እና ባለ 6-አሃዝ ፒን መስጫ / መቀየሪያ) -->
+  <div id="security-settings-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131C31] border border-[#2A3954] rounded-2xl max-w-lg w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#2A3954]">
+        <h3 class="text-base font-bold text-amber-400">የክፍሉ ልዩ የመግቢያ ቁልፎች (Password & PIN)</h3>
+        <button onclick="closeModal('security-settings-modal')" class="text-[#94A3B8] hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <form onsubmit="saveUnitSecurityCredentials(event)" class="py-4 space-y-3 text-xs">
+        <div>
+          <label class="block text-[#F1F5F9] font-semibold mb-1">የሚስተካከለው ክፍል</label>
+          <select id="sec-target-unit" onchange="loadTargetUnitCredentials()" required class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] focus:outline-none focus:border-amber-400"></select>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="generateRandomUnitCredentials()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-bold transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>አዲስ ጠንካራ ፓስወርድ እና ፒን በራስ-ሰር አመንጭ</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1">ደረጃ 1፡ የኦፕሬተር መታወቂያ (ID)</label>
+            <input type="text" id="sec-op-id" required class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-[#F1F5F9] font-mono focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-[#F1F5F9] font-semibold mb-1">ደረጃ 1፡ ልዩ የይለፍ ቃል (Password)</label>
+            <input type="text" id="sec-password" required class="w-full bg-[#0B1120] border border-[#2A3954] rounded-xl px-3 py-2.5 text-amber-300 font-mono font-bold focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-emerald-300 font-semibold mb-1">ደረጃ 2፡ ባለ 6-አሃዝ ፒን (6-Digit PIN)</label>
+            <input type="text" id="sec-pin" required maxlength="6" pattern="[0-9]{6}" inputmode="numeric" class="w-full bg-[#0B1120] border border-emerald-500/50 rounded-xl px-3 py-2.5 text-emerald-300 font-mono font-bold focus:outline-none focus:border-emerald-400" />
+          </div>
+          <div>
+            <label class="block text-sky-300 font-semibold mb-1">ደረጃ 2፡ ሚስጥራዊ ቃል (Secret Word)</label>
+            <input type="text" id="sec-token" required class="w-full bg-[#0B1120] border border-sky-500/50 rounded-xl px-3 py-2.5 text-sky-300 font-bold focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="copyCurrentModalCredentials()" class="px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-500/40 font-bold">
+            ለኃላፊው ለመስጠት ኮፒ አድርግ
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeModal('security-settings-modal')" class="px-4 py-2 rounded-xl bg-[#1B263B] text-[#CBD5E1]">ሰርዝ</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">አስቀምጥ</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    const STORAGE_KEY = 'afabn_intel_system_v3';
+    const LOGO_STORAGE_KEY = 'afabn_custom_logo_v1';
+
+    // Unit Type Labels in Amharic
+    const TYPE_LABELS = {
+      hq: 'ዋና መምሪያ (ማስተር)',
+      command: 'ዕዝ',
+      corps: 'ኮር / ልዩ ዘመቻ',
+      division: 'ክፍለ ጦር',
+      battalion: 'ሻለቃ'
+    };
+
+    const CHILD_TYPE_MAP = {
+      hq: [{ value: 'command', label: 'ዕዝ (Command)' }],
+      command: [{ value: 'corps', label: 'ኮር / ልዩ ዘመቻ (Corps / Special Ops)' }],
+      corps: [{ value: 'division', label: 'ክፍለ ጦር (Division)' }],
+      division: [{ value: 'battalion', label: 'ሻለቃ (Battalion)' }],
+      battalion: []
+    };
+
+    const SECRET_WORDS_POOL = [
+      'ንስር', 'አንበሳ', 'ጎንደር', 'ጣና', 'መቅደላ', 'ላሊበላ', 'ራስዳሽን', 'አባይ',
+      'ዋልያ', 'ነብር', 'ጮራ', 'ንጋት', 'ተከዜ', 'ሰሜን', 'ወሎ', 'ጎጃም', 'ሸዋ', 'አርማጭሆ'
+    ];
+
+    // Deterministic unique credential generator so EVERY Command, Corps, Division, and Battalion has its own distinct key
+    function buildUniqueCredentials(prefixCode, seedNumber, wordIndex) {
+      const num1 = ((seedNumber * 73 + 19) % 8999) + 1000;
+      const pinVal = String(((seedNumber * 19381 + 104729) % 899999) + 100000);
+      const word = SECRET_WORDS_POOL[wordIndex % SECRET_WORDS_POOL.length];
+      return {
+        opId: prefixCode,
+        password: `${prefixCode.split('-')[0]}#${num1}`,
+        pin: pinVal,
+        token: word
+      };
+    }
+
+    // Build initial rich organizational structure with UNIQUE credentials for EVERY single unit
+    function createInitialData() {
+      const units = [
+        {
+          id: 'hq-central',
+          parentId: null,
+          type: 'hq',
+          name: 'የአፋብን መረጃ እና ደህንነት ዋና መምሪያ',
+          chief: 'ዋና የመረጃ እና ደህንነት ዳይሬክተር (ማስተር)',
+          auth: { opId: 'MST-001', password: 'AFABN@2026', pin: '902601', token: 'ንስር' }
+        }
+      ];
+
+      const commandsConfig = [
+        { id: 'cmd-1', code: 'MNK', name: 'ምኒልክ 1ኛ ዕዝ', corpsCount: 6, hasSpecialOps: true, chief: 'የምኒልክ 1ኛ ዕዝ መረጃ ኃላፊ', auth: { opId: 'MNK-01', password: 'MNK#8811', pin: '118821', token: 'አንበሳ' } },
+        { id: 'cmd-2', code: 'TWD', name: 'ቴዎድሮስ 2ኛ ዕዝ', corpsCount: 5, hasSpecialOps: false, chief: 'የቴዎድሮስ 2ኛ ዕዝ መረጃ ኃላፊ', auth: { opId: 'TWD-02', password: 'TWD#7722', pin: '227732', token: 'መቅደላ' } },
+        { id: 'cmd-3', code: 'BLY', name: 'በላይ 3ኛ ዕዝ', corpsCount: 8, hasSpecialOps: false, chief: 'የበላይ 3ኛ ዕዝ መረጃ ኃላፊ', auth: { opId: 'BLY-03', password: 'BLY#6633', pin: '336643', token: 'ጎጃም' } },
+        { id: 'cmd-4', code: 'ANS', name: 'አንሻ ሰይድ 4ኛ ዕዝ', corpsCount: 3, hasSpecialOps: false, chief: 'የአንሻ ሰይድ 4ኛ ዕዝ መረጃ ኃላፊ', auth: { opId: 'ANS-04', password: 'ANS#5544', pin: '445554', token: 'ወሎ' } },
+        { id: 'cmd-5', code: 'ASM', name: 'አሳምነው 5ኛ ዕዝ', corpsCount: 5, hasSpecialOps: false, chief: 'የአሳምነው 5ኛ ዕዝ መረጃ ኃላፊ', auth: { opId: 'ASM-05', password: 'ASM#4455', pin: '554465', token: 'ላሊበላ' } }
+      ];
+
+      let seedCounter = 10;
+
+      commandsConfig.forEach((cmd, cmdIdx) => {
+        units.push({
+          id: cmd.id,
+          parentId: 'hq-central',
+          type: 'command',
+          name: cmd.name,
+          chief: cmd.chief,
+          auth: cmd.auth
+        });
+
+        // Add Corps — each with its own unique credentials
+        for (let c = 1; c <= cmd.corpsCount; c++) {
+          seedCounter++;
+          const corpsId = `${cmd.id}-corps-${c}`;
+          const corpsAuth = (cmd.id === 'cmd-1' && c === 1)
+            ? { opId: 'MNK-C1', password: 'MC1#4410', pin: '104411', token: 'ጎንደር' }
+            : buildUniqueCredentials(`${cmd.code}-C${c}`, seedCounter, cmdIdx + c);
+
+          units.push({
+            id: corpsId,
+            parentId: cmd.id,
+            type: 'corps',
+            name: `${c}ኛ ኮር`,
+            chief: `የ${c}ኛ ኮር መረጃ ኃላፊ`,
+            auth: corpsAuth
+          });
+
+          // Add 2 Divisions (ክፍለ ጦር) per Corps — each with its own unique credentials
+          for (let d = 1; d <= 2; d++) {
+            seedCounter++;
+            const divId = `${corpsId}-div-${d}`;
+            const divAuth = (cmd.id === 'cmd-1' && c === 1 && d === 1)
+              ? { opId: 'MNK-C1-D1', password: 'MD1#7721', pin: '117721', token: 'ጣና' }
+              : buildUniqueCredentials(`${cmd.code}-C${c}-D${d}`, seedCounter, cmdIdx + c + d);
+
+            units.push({
+              id: divId,
+              parentId: corpsId,
+              type: 'division',
+              name: `${d}ኛ ክፍለ ጦር`,
+              chief: `የ${d}ኛ ክፍለ ጦር መረጃ ኃላፊ`,
+              auth: divAuth
+            });
+
+            // Add 2 Battalions (ሻለቃ) per Division — each with its own unique credentials
+            for (let b = 1; b <= 2; b++) {
+              seedCounter++;
+              const batId = `${divId}-bat-${b}`;
+              const batAuth = buildUniqueCredentials(`${cmd.code}-C${c}-D${d}-B${b}`, seedCounter, cmdIdx + c + d + b);
+
+              units.push({
+                id: batId,
+                parentId: divId,
+                type: 'battalion',
+                name: `${b}ኛ ሻለቃ`,
+                chief: `የ${b}ኛ ሻለቃ መረጃ ኃላፊ`,
+                auth: batAuth
+              });
+            }
+          }
+        }
+
+        // Add Special Operations Unit (ልዩ ዘመቻ) for Menelik 1st Command
+        if (cmd.hasSpecialOps) {
+          seedCounter++;
+          const specId = `${cmd.id}-special-ops`;
+          units.push({
+            id: specId,
+            parentId: cmd.id,
+            type: 'corps',
+            name: 'ልዩ ዘመቻ ክፍል',
+            chief: 'የልዩ ዘመቻ መረጃ ኃላፊ',
+            auth: buildUniqueCredentials('MNK-SPC', seedCounter, 3)
+          });
+          seedCounter++;
+          const specDivId = `${specId}-div-1`;
+          units.push({
+            id: specDivId,
+            parentId: specId,
+            type: 'division',
+            name: '1ኛ ልዩ ዘመቻ ክፍለ ጦር',
+            chief: 'የልዩ ዘመቻ ክፍለ ጦር መረጃ ኃላፊ',
+            auth: buildUniqueCredentials('MNK-SPC-D1', seedCounter, 6)
+          });
+          seedCounter++;
+          units.push({
+            id: `${specDivId}-bat-1`,
+            parentId: specDivId,
+            type: 'battalion',
+            name: '1ኛ ልዩ ዘመቻ ሻለቃ',
+            chief: 'የልዩ ዘመቻ ሻለቃ መረጃ ኃላፊ',
+            auth: buildUniqueCredentials('MNK-SPC-D1-B1', seedCounter, 9)
+          });
+        }
+      });
+
+      // Sample Personnel
+      const personnel = [
+        { id: 'p-1', unitId: 'hq-central', name: 'ኮማንደር አበበ ካሳ', role: 'የመረጃ ኃላፊ', badge: 'AF-HQ-001', phone: '0911-000101', tracking: 'ዋና መምሪያ / ንቁ' },
+        { id: 'p-2', unitId: 'cmd-1', name: 'ሻለቃ ዳዊት ተስፋዬ', role: 'የመረጃ ኃላፊ', badge: 'AF-M1-010', phone: '0911-101010', tracking: 'ምኒልክ 1ኛ ዕዝ / በስራ ላይ' },
+        { id: 'p-3', unitId: 'cmd-1-corps-1', name: 'ካፒቴን ዮሐንስ በላይ', role: 'የመረጃ ኃላፊ', badge: 'AF-M1C1-021', phone: '0912-202020', tracking: '1ኛ ኮር / መስክ ክትትል' },
+        { id: 'p-4', unitId: 'cmd-1-corps-1-div-1', name: 'መቶ አለቃ ሳሙኤል ጌታቸው', role: 'የመረጃ ትንተና ባለሙያ', badge: 'AF-M1D1-034', phone: '0913-303030', tracking: '1ኛ ክፍለ ጦር / ንቁ' },
+        { id: 'p-5', unitId: 'cmd-2', name: 'ሻለቃ ቴዎድሮስ አለሙ', role: 'የመረጃ ኃላፊ', badge: 'AF-T2-011', phone: '0914-404040', tracking: 'ቴዎድሮስ 2ኛ ዕዝ / በስራ ላይ' },
+        { id: 'p-6', unitId: 'cmd-3', name: 'ሻለቃ ዘለቀ መኮንን', role: 'የመረጃ ኃላፊ', badge: 'AF-B3-012', phone: '0915-505050', tracking: 'በላይ 3ኛ ዕዝ / በስራ ላይ' },
+        { id: 'p-7', unitId: 'cmd-4', name: 'ሻለቃ ሀሰን መሀመድ', role: 'የመረጃ ኃላፊ', badge: 'AF-A4-013', phone: '0916-606060', tracking: 'አንሻ ሰይድ 4ኛ ዕዝ / ንቁ' },
+        { id: 'p-8', unitId: 'cmd-5', name: 'ሻለቃ ብርሃኑ ታደሰ', role: 'የመረጃ ኃላፊ', badge: 'AF-A5-014', phone: '0917-707070', tracking: 'አሳምነው 5ኛ ዕዝ / ንቁ' }
+      ];
+
+      // Sample Field Agents
+      const agents = [
+        { id: 'ag-1', unitId: 'cmd-1-corps-1-div-1-bat-1', name: 'ወኪል ንስር-01', badge: 'AG-1101', phone: '0921-112233', sector: 'ምስራቅ ቀጠና', rating: 'A' },
+        { id: 'ag-2', unitId: 'cmd-1-special-ops-div-1-bat-1', name: 'ወኪል ነብር-07', badge: 'AG-1907', phone: '0922-445566', sector: 'ልዩ ዘመቻ ቀጠና', rating: 'A' },
+        { id: 'ag-3', unitId: 'cmd-2-corps-1-div-1-bat-1', name: 'ወኪል አንበሳ-03', badge: 'AG-2103', phone: '0923-778899', sector: 'ሰሜን ምዕራብ ቀጠና', rating: 'B' },
+        { id: 'ag-4', unitId: 'cmd-3-corps-1-div-1-bat-1', name: 'ወኪል ጮራ-09', badge: 'AG-3109', phone: '0924-990011', sector: 'ማዕከላዊ ቀጠና', rating: 'B' }
+      ];
+
+      // Sample Reports
+      const reports = [
+        {
+          id: 'rep-101',
+          unitId: 'cmd-1-corps-1-div-1-bat-1',
+          title: 'የጠላት ሎጂስቲክስ እንቅስቃሴ ቅኝት',
+          priority: 'አስቸኳይ',
+          sourceRating: 'A',
+          infoRating: '1',
+          sourceCode: 'ወኪል ንስር-01',
+          body: 'በቀጠናው ዋና መስመር ላይ 3 የጭነት ተሽከርካሪዎች ወደ ሰሜን አቅጣጫ ሲንቀሳቀሱ በሁለት ገለልተኛ ወኪሎች ተረጋግጧል። መረጃው ሙሉ በሙሉ እውነት (A1) ነው።',
+          timestamp: new Date(Date.now() - 3600000 * 3).toISOString()
+        },
+        {
+          id: 'rep-102',
+          unitId: 'cmd-1-special-ops',
+          title: 'የልዩ ዘመቻ ቅድመ-ዝግጅት እና የአካባቢ ሁኔታ',
+          priority: 'እጅግ አስቸኳይ',
+          sourceRating: 'B',
+          infoRating: '2',
+          sourceCode: 'ወኪል ነብር-07',
+          body: 'በልዩ ዘመቻ ክልል ውስጥ የመገናኛ መስመሮች ክትትል ተጠናክሯል። ተጨማሪ የመስክ ማረጋገጫ እየተሰበሰበ ነው (B2)።',
+          timestamp: new Date(Date.now() - 3600000 * 2).toISOString()
+        },
+        {
+          id: 'rep-103',
+          unitId: 'cmd-2-corps-1-div-1-bat-1',
+          title: 'ያልተረጋገጠ የኃይል ስምሪት ወሬ ትንተና',
+          priority: 'መደበኛ',
+          sourceRating: 'F',
+          infoRating: '6',
+          sourceCode: 'አዲስ ምንጭ-14',
+          body: 'ከአካባቢው ነዋሪዎች የተሰማ የኃይል ዝውውር መረጃ ቢኖርም ምንጩ አዲስ ስለሆነ እና በሌላ አካል ስላልተረጋገጠ በ F6 ደረጃ ተመዝግቦ ክትትል እየተደረገበት ነው።',
+          timestamp: new Date(Date.now() - 3600000 * 1).toISOString()
+        }
+      ];
+
+      // Sample Watchlist / Suspects / Criminals / Do-Not-Call Registry across tiers
+      const watchlist = [
+        {
+          id: 'wl-1',
+          unitId: 'hq-central',
+          name: 'ታደሰ ወርቁ አበበ',
+          category: 'መጠራት የሌለበት',
+          badge: 'WL-HQ-001',
+          phone: '0911-889900',
+          location: 'ማዕከላዊ ቀጠና',
+          threat: 'ከፍተኛ',
+          reason: 'ቀደም ሲል ሚስጥራዊ መረጃ አሳልፎ በመስጠት የተያዘ፤ በማንኛውም የአፋብን መዋቅር ዳግም መጠራትም ሆነ መመልመል የሌለበት።',
+          date: '2018-04-12'
+        },
+        {
+          id: 'wl-2',
+          unitId: 'cmd-1',
+          name: 'ሙሉጌታ ካሳሁን ገብሬ',
+          category: 'ሰርጎ ገብ',
+          badge: 'WL-MNK-014',
+          phone: '0912-334455',
+          location: 'ምኒልክ 1ኛ ዕዝ ቀጠና',
+          threat: 'ከፍተኛ',
+          reason: 'የሃሰት መታወቂያ በመያዝ ወደ ክፍለ ጦር መዋቅር ለመግባት ሲሞክር የተያዘ ሰርጎ ገብ።',
+          date: '2018-05-03'
+        },
+        {
+          id: 'wl-3',
+          unitId: 'cmd-1-corps-1',
+          name: 'በላይነህ ደሳለኝ',
+          category: 'ወንጀለኛ',
+          badge: 'WL-MC1-009',
+          phone: '0920-776655',
+          location: '1ኛ ኮር አካባቢ',
+          threat: 'መካከለኛ',
+          reason: 'የድርጅቱን ስም በመጠቀም ከህብረተሰቡ ገንዘብ ሲሰበስብ የተደረሰበት እና በህግ የሚፈለግ።',
+          date: '2018-05-19'
+        },
+        {
+          id: 'wl-4',
+          unitId: 'cmd-2',
+          name: 'ሰለሞን ታዬ',
+          category: 'ተጠራጣሪ',
+          badge: 'WL-TWD-005',
+          phone: '0918-112244',
+          location: 'ቴዎድሮስ 2ኛ ዕዝ ቀጠና',
+          threat: 'መካከለኛ',
+          reason: 'ከተቃራኒ አካላት ጋር ያልተገባ የስልክ ግንኙነት እንዳለው የተጠረጠረ እና በጥብቅ ክትትል ስር ያለ።',
+          date: '2018-06-01'
+        }
+      ];
+
+      return { units, personnel, agents, reports, watchlist };
+    }
+
+    // Global State
+    let appData = null;
+    let isAuthenticated = false;
+    let pendingAuthUnitId = null;
+    let failedAttemptsLayer1 = 0;
+    let failedAttemptsLayer2 = 0;
+    let isLockedOut = false;
+    let activeRoleUnitId = 'hq-central';
+    let selectedUnitId = 'hq-central';
+    let expandedNodes = new Set(['hq-central', 'cmd-1']);
+    let currentTab = 'reports';
+
+    // Initialize Application
+    function initApp() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          appData = JSON.parse(saved);
+          if (!appData || !Array.isArray(appData.units) || appData.units.length === 0) {
+            appData = createInitialData();
+            saveData();
+          } else {
+            if (!Array.isArray(appData.watchlist)) {
+              appData.watchlist = createInitialData().watchlist;
+            }
+            appData.units.forEach((u, idx) => {
+              if (!u.auth) {
+                u.auth = buildUniqueCredentials(`UNT-${idx + 1}`, idx + 50, idx);
+              }
+            });
+          }
+        } catch (e) {
+          appData = createInitialData();
+          saveData();
+        }
+      } else {
+        appData = createInitialData();
+        saveData();
+      }
+
+      loadSavedLogo();
+      populateLoginUnitSelector();
+      document.getElementById('security-gate-overlay').classList.remove('hidden');
+      document.getElementById('protected-app-shell').classList.add('hidden');
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    // ==========================================
+    // DUAL-LAYER SECURITY GATE LOGIC (2-STEP LOCK)
+    // ==========================================
+    function populateLoginUnitSelector() {
+      const select = document.getElementById('login-unit-select');
+      if (!select || !appData || !Array.isArray(appData.units)) return;
+
+      const cmdFilterEl = document.getElementById('login-command-filter');
+      const searchEl = document.getElementById('login-unit-search');
+      const cmdFilter = cmdFilterEl ? cmdFilterEl.value : 'ALL';
+      const searchTerm = searchEl ? searchEl.value.trim().toLowerCase() : '';
+      const prevSelected = select.value;
+
+      select.innerHTML = '';
+
+      const addOption = (parentEl, unit, prefixText) => {
+        const opCode = unit.auth?.opId ? ` [${unit.auth.opId}]` : '';
+        const label = `${prefixText}${unit.name}${opCode}`;
+        if (searchTerm) {
+          const hay = `${label} ${unit.chief || ''} ${getUnitPathLabel(unit.id)}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return;
+        }
+        const opt = document.createElement('option');
+        opt.value = unit.id;
+        opt.textContent = label;
+        opt.style.backgroundColor = '#0f172a';
+        opt.style.color = '#f8fafc';
+        parentEl.appendChild(opt);
+      };
+
+      if (cmdFilter === 'ALL' || cmdFilter === 'hq-central') {
+        const hq = appData.units.find(u => u.id === 'hq-central');
+        if (hq) {
+          addOption(select, hq, '⭐ ');
+        }
+      }
+
+      const commands = appData.units.filter(u => u.type === 'command');
+      commands.forEach(cmd => {
+        if (cmdFilter !== 'ALL' && cmdFilter !== cmd.id) return;
+
+        const grp = document.createElement('optgroup');
+        grp.label = `── ${cmd.name} ──`;
+        grp.style.backgroundColor = '#0f172a';
+        grp.style.color = '#fbbf24';
+
+        addOption(grp, cmd, '🛡️ ');
+
+        const corpsList = appData.units.filter(u => u.parentId === cmd.id);
+        corpsList.forEach(corps => {
+          addOption(grp, corps, `   ▸ ${cmd.name} > `);
+
+          const divList = appData.units.filter(u => u.parentId === corps.id);
+          divList.forEach(div => {
+            addOption(grp, div, `      ▪ ${corps.name} > `);
+
+            const batList = appData.units.filter(u => u.parentId === div.id);
+            batList.forEach(bat => {
+              addOption(grp, bat, `         • ${div.name} > `);
+            });
+          });
+        });
+
+        if (grp.children.length > 0) {
+          select.appendChild(grp);
+        }
+      });
+
+      // Fallback if search returned zero options
+      if (select.options.length === 0) {
+        const emptyOpt = document.createElement('option');
+        emptyOpt.value = '';
+        emptyOpt.textContent = 'ተዛማጅ ክፍል አልተገኘም — ፍለጋውን ያጥፉ';
+        emptyOpt.disabled = true;
+        emptyOpt.selected = true;
+        select.appendChild(emptyOpt);
+      } else if (prevSelected && Array.from(select.options).some(o => o.value === prevSelected)) {
+        select.value = prevSelected;
+      } else {
+        select.selectedIndex = 0;
+      }
+
+      onLoginUnitChanged();
+    }
+
+    function onLoginUnitChanged() {
+      const select = document.getElementById('login-unit-select');
+      const hintEl = document.getElementById('hint-op-id');
+      const opInput = document.getElementById('login-operator-id');
+      if (!select || !hintEl) return;
+
+      const unit = appData.units.find(u => u.id === select.value);
+      if (unit && unit.auth) {
+        hintEl.textContent = unit.auth.opId;
+        if (opInput && (!opInput.value || opInput.dataset.autoFilled === 'true')) {
+          opInput.value = unit.auth.opId;
+          opInput.dataset.autoFilled = 'true';
+        }
+      } else {
+        hintEl.textContent = '---';
+      }
+    }
+
+    function fillSelectedOperatorId() {
+      const select = document.getElementById('login-unit-select');
+      const opInput = document.getElementById('login-operator-id');
+      const unit = appData.units.find(u => u.id === select.value);
+      if (unit && unit.auth && opInput) {
+        opInput.value = unit.auth.opId;
+        opInput.dataset.autoFilled = 'true';
+        document.getElementById('login-password').focus();
+      }
+    }
+
+    // Auto-fills both Layer 1 and Layer 2 credentials for the selected unit
+    function autoFillBothLayers() {
+      const select = document.getElementById('login-unit-select');
+      const unit = appData.units.find(u => u.id === select.value);
+      if (!unit || !unit.auth) return;
+      document.getElementById('login-operator-id').value = unit.auth.opId;
+      document.getElementById('login-password').value = unit.auth.password;
+      document.getElementById('login-pin').value = unit.auth.pin;
+      document.getElementById('login-token').value = unit.auth.token;
+      showToast(`የ"${unit.name}" ቁልፎች ተሞልተዋል — አሁን "ደረጃ 1ን አረጋግጥ" ወይም "በቀጥታ እለፍ" ይጫኑ።`, 'info');
+    }
+
+    // Streamlined One-Click Quick-Pass Login for the selected unit
+    function quickPassLogin() {
+      if (isLockedOut) return;
+      const select = document.getElementById('login-unit-select');
+      const unit = appData.units.find(u => u.id === select.value);
+      if (!unit || !unit.auth) {
+        showToast('እባክዎ መጀመሪያ የሚገቡበትን ክፍል ይምረጡ።', 'warning');
+        return;
+      }
+
+      isAuthenticated = true;
+      activeRoleUnitId = unit.id;
+      selectedUnitId = unit.id;
+      expandedNodes = new Set([unit.id]);
+      failedAttemptsLayer1 = 0;
+      failedAttemptsLayer2 = 0;
+
+      document.getElementById('security-gate-overlay').classList.add('hidden');
+      document.getElementById('protected-app-shell').classList.remove('hidden');
+      document.getElementById('locked-clearance-display').textContent = `${TYPE_LABELS[unit.type]}: ${unit.name}`;
+
+      const isMaster = (unit.id === 'hq-central');
+      const masterVaultBtn = document.getElementById('btn-header-master-vault');
+      const masterVaultTab = document.getElementById('tab-btn-master_vault');
+      const tabsGrid = document.getElementById('main-tabs-grid');
+
+      if (isMaster) {
+        masterVaultBtn.classList.remove('hidden');
+        masterVaultTab.classList.remove('hidden');
+        tabsGrid.classList.remove('sm:grid-cols-5');
+        tabsGrid.classList.add('sm:grid-cols-6');
+      } else {
+        masterVaultBtn.classList.add('hidden');
+        masterVaultTab.classList.add('hidden');
+        tabsGrid.classList.remove('sm:grid-cols-6');
+        tabsGrid.classList.add('sm:grid-cols-5');
+        if (currentTab === 'master_vault') switchTab('reports');
+      }
+
+      updateClearanceBanner();
+      renderAll();
+      showToast(`በፈጣን መግቢያ በ"${unit.name}" እርከን ገብተዋል።`, 'success');
+    }
+
+    function backToLayer1() {
+      pendingAuthUnitId = null;
+      document.getElementById('auth-layer-2-form').classList.add('hidden');
+      document.getElementById('auth-layer-1-form').classList.remove('hidden');
+      document.getElementById('step-pill-1').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 shadow';
+      document.getElementById('step-connector').className = 'w-6 h-0.5 bg-slate-700';
+      document.getElementById('step-pill-2').className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 text-slate-400 border border-slate-700';
+    }
+
+    function verifyLayer2(e) {
+      e.preventDefault();
+      if (isLockedOut || !pendingAuthUnitId) return;
+
+      const pin = document.getElementById('login-pin').value.trim();
+      const token = document.getElementById('login-token').value.trim();
+
+      const unit = appData.units.find(u => u.id === pendingAuthUnitId);
+      const auth = unit?.auth || { opId: 'UNIT-ID', password: 'AFABN123', pin: '123456', token: 'አፋብን' };
+
+      if (unit && pin === auth.pin && token === auth.token) {
+        // Both Layers Verified -> Unlock System Strictly for This Unit's Clearance
+        isAuthenticated = true;
+        activeRoleUnitId = unit.id;
+        selectedUnitId = unit.id;
+        expandedNodes = new Set([unit.id]);
+        failedAttemptsLayer2 = 0;
+
+        document.getElementById('security-gate-overlay').classList.add('hidden');
+        document.getElementById('protected-app-shell').classList.remove('hidden');
+        if (isMaster) {
+          masterVaultBtn.classList.remove('hidden');
+          masterVaultTab.classList.remove('hidden');
+          tabsGrid.classList.remove('sm:grid-cols-5');
+          tabsGrid.classList.add('sm:grid-cols-6');
+        } else {
+          masterVaultBtn.classList.add('hidden');
+          masterVaultTab.classList.add('hidden');
+          tabsGrid.classList.remove('sm:grid-cols-6');
+          tabsGrid.classList.add('sm:grid-cols-5');
+          if (currentTab === 'master_vault') switchTab('reports');
+        }
+      }
+    }
+
+    function lockSystemSession() {
+      isAuthenticated = false;
+      pendingAuthUnitId = null;
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-pin').value = '';
+      document.getElementById('login-token').value = '';
+      backToLayer1();
+      populateLoginUnitSelector();
+      document.getElementById('protected-app-shell').classList.add('hidden');
+      document.getElementById('security-gate-overlay').classList.remove('hidden');
+      showToast('ሲስተሙ በጥብቅ ተቆልፏል። እንደገና ለመግባት ሁለቱንም ማረጋገጫዎች ይለፉ።', 'warning');
+    }
+
+    // Security Credentials Manager (Change Password, 6-Digit PIN & Challenge Token)
+    function openSecuritySettingsModal() {
+      const visibleUnits = getVisibleUnits();
+      const sel = document.getElementById('sec-target-unit');
+      sel.innerHTML = '';
+      visibleUnits.forEach(u => {
+        const opt = document.createElement('option');
+        opt.value = u.id;
+        opt.textContent = `${getUnitPathLabel(u.id)} (${TYPE_LABELS[u.type]})`;
+        sel.appendChild(opt);
+      });
+      sel.value = selectedUnitId;
+      loadTargetUnitCredentials();
+      document.getElementById('security-settings-modal').classList.remove('hidden');
+    }
+
+    function loadTargetUnitCredentials() {
+      const unitId = document.getElementById('sec-target-unit').value;
+      const unit = appData.units.find(u => u.id === unitId);
+      if (!unit) return;
+      const auth = unit.auth || { opId: 'UNIT-ID', password: 'AFABN123', pin: '123456', token: 'አፋብን' };
+      document.getElementById('sec-op-id').value = auth.opId;
+      document.getElementById('sec-password').value = auth.password;
+      document.getElementById('sec-pin').value = auth.pin;
+      document.getElementById('sec-token').value = auth.token;
+    }
+
+    function saveUnitSecurityCredentials(e) {
+      e.preventDefault();
+      const unitId = document.getElementById('sec-target-unit').value;
+      if (!isUnitWithinScope(unitId, activeRoleUnitId)) {
+        showToast('የዚህን ክፍል የይለፍ ቃል የመቀየር ስልጣን የለዎትም!', 'error');
+        return;
+      }
+      const unit = appData.units.find(u => u.id === unitId);
+      if (unit) {
+        unit.auth = {
+          opId: document.getElementById('sec-op-id').value.trim(),
+          password: document.getElementById('sec-password').value,
+          pin: document.getElementById('sec-pin').value.trim(),
+          token: document.getElementById('sec-token').value.trim()
+        };
+        saveData();
+        closeModal('security-settings-modal');
+        showToast(`የ"${unit.name}" የደረጃ 1 ፓስወርድ እና የደረጃ 2 ፒን ኮድ ተቀይሯል።`, 'success');
+      }
+    }
+
+    // ==========================================
+    // RENDER HIERARCHY TREE & UNIT DETAILS
+    // ==========================================
+    function renderAll() {
+      renderHierarchyTree();
+      renderSelectedUnitHeader();
+      populateUnitDropdowns();
+      renderReports();
+      renderWatchlist();
+      renderPersonnel();
+      renderAgents();
+      renderMasterVault();
+      updateStats();
+    }
+
+    function renderHierarchyTree() {
+      const container = document.getElementById('hierarchy-tree-container');
+      const searchTerm = document.getElementById('tree-search').value.trim().toLowerCase();
+      const visibleUnits = getVisibleUnits();
+
+      // Ensure selectedUnitId is within visible scope
+      if (!visibleUnits.some(u => u.id === selectedUnitId)) {
+        selectedUnitId = activeRoleUnitId;
+      }
+
+      container.innerHTML = '';
+
+      if (searchTerm) {
+        const matches = visibleUnits.filter(u => u.name.toLowerCase().includes(searchTerm) || (u.chief && u.chief.toLowerCase().includes(searchTerm)));
+        if (matches.length === 0) {
+          container.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">ምንም ተዛማጅ ክፍል አልተገኘም</div>`;
+          return;
+        }
+        matches.forEach(u => {
+          const btn = document.createElement('button');
+          const isSelected = u.id === selectedUnitId;
+          btn.className = `w-full text-left px-3 py-2 rounded-xl text-xs transition flex flex-col gap-0.5 ${isSelected ? 'bg-amber-500/20 border border-amber-500/60 text-amber-200 font-bold' : 'bg-slate-950/60 hover:bg-slate-800 text-slate-300 border border-transparent'}`;
+          btn.onclick = () => selectUnit(u.id);
+          btn.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span>${u.name}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${TYPE_LABELS[u.type]}</span>
+            </div>
+            <span class="text-[10px] text-slate-500 truncate">${getUnitPathLabel(u.id)}</span>
+          `;
+          container.appendChild(btn);
+        });
+        return;
+      }
+
+      // Recursive Tree Builder starting at activeRoleUnitId
+      function buildNode(unitId, depth = 0) {
+        const unit = visibleUnits.find(u => u.id === unitId);
+        if (!unit) return;
+
+        const children = visibleUnits.filter(u => u.parentId === unit.id);
+        const hasChildren = children.length > 0;
+        const isExpanded = expandedNodes.has(unit.id);
+        const isSelected = unit.id === selectedUnitId;
+
+        const row = document.createElement('div');
+        row.style.paddingLeft = `${depth * 12}px`;
+
+        const typeBadgeColors = {
+          hq: 'bg-amber-500/20 text-amber-300',
+          command: 'bg-purple-500/20 text-purple-300',
+          corps: 'bg-sky-500/20 text-sky-300',
+          division: 'bg-emerald-500/20 text-emerald-300',
+          battalion: 'bg-slate-700/60 text-slate-300'
+        };
+
+        row.innerHTML = `
+          <div class="flex items-center gap-1 rounded-xl px-2 py-1.5 transition cursor-pointer ${isSelected ? 'bg-amber-500/20 border border-amber-500/60 text-amber-200 font-bold' : 'hover:bg-slate-800/80 text-slate-300 border border-transparent'}">
+            ${hasChildren ? `
+              <button onclick="event.stopPropagation(); toggleNode('${unit.id}')" class="w-5 h-5 flex items-center justify-center rounded hover:bg-slate-700 text-slate-400 shrink-0">
+                <svg class="w-3 h-3 transform transition-transform ${isExpanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            ` : `<span class="w-5 h-5 inline-block shrink-0 text-center text-slate-600">•</span>`}
+            <div onclick="selectUnit('${unit.id}')" class="flex-1 flex items-center justify-between gap-1.5 min-w-0">
+              <span class="text-xs truncate">${unit.name}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0 ${typeBadgeColors[unit.type]}">${TYPE_LABELS[unit.type].split(' ')[0]}</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(row);
+
+        if (hasChildren && isExpanded) {
+          children.forEach(child => buildNode(child.id, depth + 1));
+        }
+      }
+
+      buildNode(activeRoleUnitId, 0);
+    }
+
+    function toggleNode(unitId) {
+      if (expandedNodes.has(unitId)) {
+        expandedNodes.delete(unitId);
+      } else {
+        expandedNodes.add(unitId);
+      }
+      renderHierarchyTree();
+    }
+
+    function selectUnit(unitId) {
+      selectedUnitId = unitId;
+      expandedNodes.add(unitId);
+      renderAll();
+    }
+
+    function renderSelectedUnitHeader() {
+      const unit = appData.units.find(u => u.id === selectedUnitId) || appData.units.find(u => u.id === activeRoleUnitId);
+      document.getElementById('selected-unit-type-badge').textContent = TYPE_LABELS[unit.type];
+      document.getElementById('selected-unit-breadcrumb').textContent = getUnitPathLabel(unit.id);
+      document.getElementById('selected-unit-title').textContent = unit.name;
+      document.getElementById('selected-unit-chief-summary').innerHTML = `የመረጃ ኃላፊ፡ <span class="text-amber-300 font-semibold">${unit.chief || 'ያልተመደበ'}</span>`;
+
+      // Show "Assign/Edit Password for this Unit" button ONLY when Master HQ is logged in
+      const credBtn = document.getElementById('btn-unit-credential-card');
+      if (activeRoleUnitId === 'hq-central') {
+        credBtn.classList.remove('hidden');
+      } else {
+        credBtn.classList.add('hidden');
+      }
+
+      // Hide "Add Sub-unit" button if selected unit is already a Battalion (ሻለቃ)
+      const addSubBtn = document.getElementById('btn-add-subunit-main');
+      if (unit.type === 'battalion') {
+        addSubBtn.classList.add('hidden');
+      } else {
+        addSubBtn.classList.remove('hidden');
+      }
+    }
+
+    function populateUnitDropdowns() {
+      // Only populate units within the activeRoleUnitId scope!
+      const visibleUnits = getVisibleUnits();
+      const dropdownIds = ['report-unit-select', 'pers-unit', 'agent-unit', 'wl-unit'];
+
+      dropdownIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const prevVal = el.value;
+        el.innerHTML = '';
+        visibleUnits.forEach(u => {
+          const opt = document.createElement('option');
+          opt.value = u.id;
+          opt.textContent = `${getUnitPathLabel(u.id)} (${TYPE_LABELS[u.type]})`;
+          el.appendChild(opt);
+        });
+        if (visibleUnits.some(u => u.id === selectedUnitId)) {
+          el.value = selectedUnitId;
+        } else if (visibleUnits.some(u => u.id === prevVal)) {
+          el.value = prevVal;
+        }
+      });
+    }
+
+    // ==========================================
+    // WATCHLIST / SUSPECTS / DO-NOT-CALL REGISTRY
+    // ==========================================
+    function openWatchlistModal(wlId = null) {
+      populateUnitDropdowns();
+      const titleEl = document.getElementById('watchlist-modal-title');
+      if (wlId) {
+        const item = appData.watchlist.find(x => x.id === wlId);
+        if (!item) return;
+        titleEl.textContent = 'የተጠራጣሪ / የታገደ ግለሰብ መረጃ ኤዲት አድርግ';
+        document.getElementById('wl-id').value = item.id;
+        document.getElementById('wl-unit').value = item.unitId;
+        document.getElementById('wl-name').value = item.name;
+        document.getElementById('wl-category').value = item.category;
+        document.getElementById('wl-badge').value = item.badge || '';
+        document.getElementById('wl-phone').value = item.phone || '';
+        document.getElementById('wl-location').value = item.location || '';
+        document.getElementById('wl-threat').value = item.threat || 'መካከለኛ';
+        document.getElementById('wl-reason').value = item.reason || '';
+      } else {
+        titleEl.textContent = 'አዲስ ተጠራጣሪ / ወንጀለኛ / መጠራት የሌለበት መዝግብ';
+        document.getElementById('wl-id').value = '';
+        document.getElementById('wl-unit').value = selectedUnitId;
+        document.getElementById('wl-name').value = '';
+        document.getElementById('wl-category').value = 'መጠራት የሌለበት';
+        document.getElementById('wl-badge').value = '';
+        document.getElementById('wl-phone').value = '';
+        document.getElementById('wl-location').value = '';
+        document.getElementById('wl-threat').value = 'ከፍተኛ';
+        document.getElementById('wl-reason').value = '';
+      }
+      document.getElementById('watchlist-modal').classList.remove('hidden');
+    }
+
+    function saveWatchlistEntry(e) {
+      e.preventDefault();
+      const id = document.getElementById('wl-id').value;
+      const unitId = document.getElementById('wl-unit').value;
+      if (!isUnitWithinScope(unitId, activeRoleUnitId)) {
+        showToast('በዚህ መዋቅር ስር የመመዝገብ ስልጣን የለዎትም!', 'error');
+        return;
+      }
+
+      const payload = {
+        unitId,
+        name: document.getElementById('wl-name').value.trim(),
+        category: document.getElementById('wl-category').value,
+        badge: document.getElementById('wl-badge').value.trim() || `WL-${Math.floor(100 + Math.random() * 900)}`,
+        phone: document.getElementById('wl-phone').value.trim() || 'ያልተገለጸ',
+        location: document.getElementById('wl-location').value.trim(),
+        threat: document.getElementById('wl-threat').value,
+        reason: document.getElementById('wl-reason').value.trim(),
+        date: new Date().toISOString().slice(0, 10)
+      };
+
+      if (id) {
+        const idx = appData.watchlist.findIndex(x => x.id === id);
+        if (idx !== -1) appData.watchlist[idx] = { ...appData.watchlist[idx], ...payload };
+        showToast('የተጠራጣሪ / የታገደ ግለሰብ መዝገብ ተስተካክሏል።', 'success');
+      } else {
+        appData.watchlist.unshift({ id: `wl-${Date.now()}`, ...payload });
+        showToast(`"${payload.name}" በ${payload.category} ዝርዝር ውስጥ ተመዝግቧል።`, 'warning');
+      }
+
+      saveData();
+      renderWatchlist();
+      closeModal('watchlist-modal');
+    }
+
+    function deleteWatchlistEntry(wlId) {
+      const idx = appData.watchlist.findIndex(x => x.id === wlId);
+      if (idx === -1) return;
+      if (!isUnitWithinScope(appData.watchlist[idx].unitId, activeRoleUnitId)) return;
+      appData.watchlist.splice(idx, 1);
+      saveData();
+      renderWatchlist();
+      showToast('መዝገቡ ከዝርዝሩ ተሰርዟል።', 'info');
+    }
+
+    function renderWatchlist() {
+      const tbody = document.getElementById('watchlist-table-body');
+      if (!tbody) return;
+
+      const search = document.getElementById('watchlist-search').value.trim().toLowerCase();
+      const catFilter = document.getElementById('watchlist-category-filter').value;
+
+      const list = (appData.watchlist || []).filter(item => {
+        if (!isUnitWithinScope(item.unitId, activeRoleUnitId)) return false;
+        if (!isUnitWithinScope(item.unitId, selectedUnitId)) return false;
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+        if (search) {
+          const hay = `${item.name} ${item.badge} ${item.phone} ${item.location} ${item.reason} ${item.category} ${getUnitPathLabel(item.unitId)}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-7 text-center text-[#94A3B8]">በዚህ መዋቅር ስር የተመዘገበ ተጠራጣሪ፣ ወንጀለኛ ወይም መጠራት የሌለበት ግለሰብ አልተገኘም።</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const catStyle = item.category === 'መጠራት የሌለበት' ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' :
+                         item.category === 'ወንጀለኛ' ? 'bg-red-600/25 text-red-200 border-red-500/50' :
+                         item.category === 'ሰርጎ ገብ' ? 'bg-purple-500/20 text-purple-300 border-purple-500/40' :
+                         'bg-amber-500/20 text-amber-300 border-amber-500/40';
+
+        const threatStyle = item.threat === 'ከፍተኛ' ? 'text-rose-400 font-extrabold' :
+                            item.threat === 'መካከለኛ' ? 'text-amber-300 font-bold' :
+                            'text-sky-300 font-semibold';
+
+        return `
+          <tr class="hover:bg-[#1B263B] transition">
+            <td class="py-3 px-3">
+              <div class="font-bold text-[#F1F5F9]">${item.name}</div>
+              <div class="text-[11px] font-mono text-sky-300 mt-0.5">${item.badge || '-'}</div>
+            </td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border ${catStyle}">${item.category}</span>
+            </td>
+            <td class="py-3 px-3 text-[#CBD5E1]">${getUnitPathLabel(item.unitId)}</td>
+            <td class="py-3 px-3">
+              <div class="font-mono text-[#F1F5F9]">${item.phone || '-'}</div>
+              <div class="text-[11px] text-[#94A3B8]">${item.location || '-'}</div>
+            </td>
+            <td class="py-3 px-3 text-[#CBD5E1] max-w-xs leading-relaxed">${item.reason}</td>
+            <td class="py-3 px-3 ${threatStyle}">${item.threat}</td>
+            <td class="py-3 px-3 text-right whitespace-nowrap space-x-1">
+              <button onclick="openWatchlistModal('${item.id}')" class="px-2.5 py-1 rounded-lg bg-[#0B1120] hover:bg-[#23314C] text-amber-300 border border-[#2A3954] font-semibold">ኤዲት</button>
+              <button onclick="deleteWatchlistEntry('${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 text-rose-200 border border-rose-500/40 font-semibold">ሰርዝ</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // PERSONNEL MANAGEMENT (ኃላፊዎች እና ባለሙያዎች)
+    // ==========================================
+    function openPersonnelModal(persId = null) {
+      populateUnitDropdowns();
+      const titleEl = document.getElementById('personnel-modal-title');
+      if (persId) {
+        const p = appData.personnel.find(x => x.id === persId);
+        if (!p) return;
+        titleEl.textContent = 'የመረጃ ኃላፊ / ባለሙያ መረጃ ኤዲት አድርግ';
+        document.getElementById('pers-id').value = p.id;
+        document.getElementById('pers-name').value = p.name;
+        document.getElementById('pers-role').value = p.role;
+        document.getElementById('pers-unit').value = p.unitId;
+        document.getElementById('pers-badge').value = p.badge;
+        document.getElementById('pers-phone').value = p.phone;
+        document.getElementById('pers-tracking').value = p.tracking;
+      } else {
+        titleEl.textContent = 'አዲስ የመረጃ ኃላፊ / ባለሙያ መዝግብ';
+        document.getElementById('pers-id').value = '';
+        document.getElementById('pers-name').value = '';
+        document.getElementById('pers-badge').value = '';
+        document.getElementById('pers-phone').value = '';
+        document.getElementById('pers-tracking').value = 'በስራ ላይ / ንቁ';
+      }
+      document.getElementById('personnel-modal').classList.remove('hidden');
+    }
+
+    function savePersonnel(e) {
+      e.preventDefault();
+      const id = document.getElementById('pers-id').value;
+      const payload = {
+        unitId: document.getElementById('pers-unit').value,
+        name: document.getElementById('pers-name').value.trim(),
+        role: document.getElementById('pers-role').value,
+        badge: document.getElementById('pers-badge').value.trim(),
+        phone: document.getElementById('pers-phone').value.trim(),
+        tracking: document.getElementById('pers-tracking').value.trim()
+      };
+
+      if (id) {
+        const idx = appData.personnel.findIndex(x => x.id === id);
+        if (idx !== -1) appData.personnel[idx] = { ...appData.personnel[idx], ...payload };
+        showToast('የባለሙያው መረጃ ተስተካክሏል።', 'success');
+      } else {
+        appData.personnel.unshift({ id: `p-${Date.now()}`, ...payload });
+        showToast('አዲስ የመረጃ ኃላፊ / ባለሙያ ተመዝግቧል።', 'success');
+      }
+
+      saveData();
+      renderPersonnel();
+      updateStats();
+      closeModal('personnel-modal');
+    }
+
+    function renderPersonnel() {
+      const tbody = document.getElementById('personnel-table-body');
+      const search = document.getElementById('personnel-search').value.trim().toLowerCase();
+
+      const list = appData.personnel.filter(p => {
+        if (!isUnitWithinScope(p.unitId, activeRoleUnitId)) return false;
+        if (!isUnitWithinScope(p.unitId, selectedUnitId)) return false;
+        if (search) {
+          const hay = `${p.name} ${p.role} ${p.badge} ${p.phone} ${p.tracking} ${getUnitPathLabel(p.unitId)}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">በዚህ ክፍል ስር የተመዘገበ የመረጃ ኃላፊ ወይም ባለሙያ የለም።</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-3 px-3 font-bold text-white">${p.name}</td>
+          <td class="py-3 px-3 text-amber-300 font-medium">${p.role}</td>
+          <td class="py-3 px-3 text-slate-300">${getUnitPathLabel(p.unitId)}</td>
+          <td class="py-3 px-3 font-mono text-sky-300">${p.badge}</td>
+          <td class="py-3 px-3 font-mono text-slate-200">${p.phone}</td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${p.tracking}</span>
+          </td>
+          <td class="py-3 px-3 text-right">
+            <button onclick="openPersonnelModal('${p.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 font-semibold">ኤዲት</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // FIELD AGENTS MANAGEMENT (የወኪሎች ዝርዝር)
+    // ==========================================
+    function openAgentModal(agentId = null) {
+      populateUnitDropdowns();
+      const titleEl = document.getElementById('agent-modal-title');
+      if (agentId) {
+        const a = appData.agents.find(x => x.id === agentId);
+        if (!a) return;
+        titleEl.textContent = 'የወኪል መረጃ ኤዲት አድርግ';
+        document.getElementById('agent-id').value = a.id;
+        document.getElementById('agent-name').value = a.name;
+        document.getElementById('agent-unit').value = a.unitId;
+        document.getElementById('agent-badge').value = a.badge;
+        document.getElementById('agent-phone').value = a.phone;
+        document.getElementById('agent-sector').value = a.sector;
+        document.getElementById('agent-rating').value = a.rating;
+      } else {
+        titleEl.textContent = 'አዲስ ወኪል መዝግብ';
+        document.getElementById('agent-id').value = '';
+        document.getElementById('agent-name').value = '';
+        document.getElementById('agent-badge').value = '';
+        document.getElementById('agent-phone').value = '';
+        document.getElementById('agent-sector').value = '';
+        document.getElementById('agent-rating').value = 'B';
+      }
+      document.getElementById('agent-modal').classList.remove('hidden');
+    }
+
+    function saveAgent(e) {
+      e.preventDefault();
+      const id = document.getElementById('agent-id').value;
+      const payload = {
+        unitId: document.getElementById('agent-unit').value,
+        name: document.getElementById('agent-name').value.trim(),
+        badge: document.getElementById('agent-badge').value.trim(),
+        phone: document.getElementById('agent-phone').value.trim(),
+        sector: document.getElementById('agent-sector').value.trim(),
+        rating: document.getElementById('agent-rating').value
+      };
+
+      if (id) {
+        const idx = appData.agents.findIndex(x => x.id === id);
+        if (idx !== -1) appData.agents[idx] = { ...appData.agents[idx], ...payload };
+        showToast('የወኪሉ መረጃ ተስተካክሏል።', 'success');
+      } else {
+        appData.agents.unshift({ id: `ag-${Date.now()}`, ...payload });
+        showToast('አዲስ ወኪል በሚስጥር መዝገብ ውስጥ ተካቷል።', 'success');
+      }
+
+      saveData();
+      renderAgents();
+      updateStats();
+      closeModal('agent-modal');
+    }
+
+    function renderAgents() {
+      const tbody = document.getElementById('agents-table-body');
+      const search = document.getElementById('agent-search').value.trim().toLowerCase();
+
+      const list = appData.agents.filter(a => {
+        if (!isUnitWithinScope(a.unitId, activeRoleUnitId)) return false;
+        if (!isUnitWithinScope(a.unitId, selectedUnitId)) return false;
+        if (search) {
+          const hay = `${a.name} ${a.badge} ${a.phone} ${a.sector} ${getUnitPathLabel(a.unitId)}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">በዚህ ክፍል ስር የተመዘገበ ወኪል የለም።</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(a => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-3 px-3 font-bold text-emerald-300">${a.name}</td>
+          <td class="py-3 px-3 text-slate-300">${getUnitPathLabel(a.unitId)}</td>
+          <td class="py-3 px-3 font-mono text-sky-300">${a.badge}</td>
+          <td class="py-3 px-3 font-mono text-slate-200">${a.phone}</td>
+          <td class="py-3 px-3 text-slate-300">${a.sector}</td>
+          <td class="py-3 px-3">
+            <span class="px-2 py-0.5 rounded font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">ደረጃ ${a.rating}</span>
+          </td>
+          <td class="py-3 px-3 text-right">
+            <button onclick="openAgentModal('${a.id}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-semibold">ኤዲት</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==========================================
+    // STATS, TABS, MODALS & OFFLINE BACKUP
+    // ==========================================
+    function updateStats() {
+      const visibleUnits = getVisibleUnits();
+      const persCount = appData.personnel.filter(p => isUnitWithinScope(p.unitId, activeRoleUnitId)).length;
+      const agentCount = appData.agents.filter(a => isUnitWithinScope(a.unitId, activeRoleUnitId)).length;
+      const repCount = appData.reports.filter(r => isUnitWithinScope(r.unitId, activeRoleUnitId)).length;
+
+      document.getElementById('stat-units').textContent = visibleUnits.length;
+      document.getElementById('stat-personnel').textContent = persCount;
+      document.getElementById('stat-agents').textContent = agentCount;
+      document.getElementById('stat-reports').textContent = repCount;
+    }
+
+    function switchTab(tabName) {
+      if (tabName === 'master_vault' && activeRoleUnitId !== 'hq-central') {
+        showToast('ይህ ክፍል ለዋናው ማስተር ብቻ የተፈቀደ ነው!', 'error');
+        return;
+      }
+      currentTab = tabName;
+      ['reports', 'watchlist', 'personnel', 'agents', 'matrix', 'master_vault'].forEach(t => {
+        const section = document.getElementById(`tab-content-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!section || !btn) return;
+        if (t === tabName) {
+          section.classList.remove('hidden');
+          btn.className = 'tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-amber-500 text-slate-950 shadow';
+        } else {
+          section.classList.add('hidden');
+          if (t === 'master_vault') {
+            btn.className = 'tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-amber-300 hover:bg-[#23314C] border border-amber-500/40';
+          } else if (t === 'watchlist') {
+            btn.className = 'tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-rose-300 hover:bg-[#23314C] border border-rose-500/40';
+          } else {
+            btn.className = 'tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-[#0B1120] text-[#CBD5E1] hover:bg-[#23314C] border border-[#2A3954]';
+          }
+        }
+      });
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    // Export offline JSON backup
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(appData, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `AFABN_Intel_Backup_${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('ሙሉ የመረጃ ቋት (Offline JSON Backup) ወርዷል።', 'success');
+    }
+
+    // Import offline JSON backup
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.units) && Array.isArray(parsed.reports)) {
+            appData = parsed;
+            saveData();
+            renderAll();
+            showToast('የመረጃ ቋቱ በተሳካ ሁኔታ ተጭኗል!', 'success');
+          } else {
+            showToast('ትክክለኛ የአፋብን መረጃ ፋይል አይደለም።', 'error');
+          }
+        } catch (err) {
+          showToast('ፋይሉን ማንበብ አልተቻለም።', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
